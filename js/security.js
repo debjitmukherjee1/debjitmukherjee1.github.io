@@ -37,12 +37,12 @@
         // own, because the HTML parser drops rows outside a table. Sanitise
         // them inside a table and hand back just the inner part.
         var m = /^\s*<(tr|td|th|thead|tbody|tfoot|caption|colgroup|col)\b/i.exec(s);
-        if (!m) return P.sanitize(s, { ADD_ATTR: ["target"] });
+        if (!m) return P.sanitize(s, { ADD_ATTR: ["target"], FORBID_TAGS: ["form"], FORBID_ATTR: ["formaction"] });
         var t = m[1].toLowerCase();
         var w = t === "tr" ? ["<table><tbody>", "</tbody></table>", "tbody"]
               : (t === "td" || t === "th") ? ["<table><tbody><tr>", "</tr></tbody></table>", "tr"]
               : ["<table>", "</table>", "table"];
-        var body = P.sanitize(w[0] + s + w[1], { ADD_ATTR: ["target"], RETURN_DOM: true });
+        var body = P.sanitize(w[0] + s + w[1], { ADD_ATTR: ["target"], RETURN_DOM: true, FORBID_TAGS: ["form"], FORBID_ATTR: ["formaction"] });
         var holder = body && body.querySelector(w[2]);
         return holder ? holder.innerHTML : "";
       },

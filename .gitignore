@@ -1,0 +1,8 @@
+# Never commit plaintext vault keys or secrets
+*.vault-key
+.vault-key
+PRIVATE/
+.env
+.env.*
+*.pem
+*.key
