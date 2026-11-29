@@ -18,7 +18,7 @@ def last_close(sym):
     req = urllib.request.Request(CHART.format(sym=urllib.request.quote(sym)), headers={"User-Agent": "Mozilla/5.0 (deal tracker)"})
     with urllib.request.urlopen(req, timeout=20) as r:
         res = json.load(r)["chart"]["result"][0]
-    pts = [(t, c) for t, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]) if c is not None]
+    pts = [(t, c) for t, c in zip(res["timestamp"], res["indicators"]["quote"][0]["close"]) if c is not None and math.isfinite(c)]
     t, c = pts[-1]
     return round(float(c), 4), datetime.fromtimestamp(t, tz=timezone.utc).date()
 
@@ -54,6 +54,8 @@ def main():
             brk = d["unaffected_price"] * ratio
             # risk-neutral: today's price carried at the T-bill rate to the close sits between the break price and the offer
             prob = (px * (1 + rf * days / 365) - brk) / (d["offer"] + divs - brk)
+            if not all(math.isfinite(v) for v in (px, gross, ann, brk, prob)):
+                raise ValueError("non-finite result from bad price/benchmark data")
             out["deals"][key] = {"ticker": d["ticker"], "price": px, "as_of": as_of.isoformat(), "offer": d["offer"], "dividends_expected": round(divs, 4),
                                  "expected_close": d["expected_close"], "gross_spread": round(gross, 6), "days_to_close": days, "annualised": round(ann, 6),
                                  "break_price": round(brk, 4), "implied_prob": round(max(0.0, min(1.0, prob)), 6)}
@@ -61,7 +63,9 @@ def main():
             failed += 1
             print(f"{key}: fetch failed ({e}); keeping previous entry", file=sys.stderr)
             if key in prev.get("deals", {}): out["deals"][key] = prev["deals"][key]
-    json.dump(out, open(OUT, "w"), indent=2)
+    payload = json.dumps(out, indent=2, allow_nan=False)
+    with open(OUT, "w") as f:
+        f.write(payload)
     print(json.dumps(out, indent=2))
     return 1 if failed and not out["deals"] else 0
 
