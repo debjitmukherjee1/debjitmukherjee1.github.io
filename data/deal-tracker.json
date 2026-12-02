@@ -1,19 +1,19 @@
 {
-  "updated_at": "01 Dec 2026 10:49 UTC",
+  "updated_at": "02 Dec 2026 17:25 UTC",
   "deals": {
     "sun-pharma-organon": {
       "ticker": "OGN",
-      "price": 13.92,
-      "as_of": "2026-11-30",
+      "price": 13.935,
+      "as_of": "2026-12-02",
       "offer": 14.0,
       "dividends_expected": 0.02,
       "expected_close": "2027-01-26",
-      "gross_spread": 0.007184,
-      "days_to_close": 57,
-      "annualised": 0.046905,
-      "break_price": 7.4366,
-      "implied_prob": 0.998503
+      "gross_spread": 0.0061,
+      "days_to_close": 55,
+      "annualised": 0.041183,
+      "break_price": 7.5008,
+      "implied_prob": 1.0
     }
   },
-  "risk_free": 0.04147
+  "risk_free": 0.04215
 }
