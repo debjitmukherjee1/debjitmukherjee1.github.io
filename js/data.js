@@ -830,7 +830,7 @@ const siteData = {
     {
       name: "Meridian",
       status: "live",
-      url: "https://debjitmukherjee1.github.io/meridian/",
+      url: "https://debjitmukherjee.com/meridian/",
       type: "VALUATION + MACRO",
       summary: "A sentiment-adjusted valuation tool — blends fundamental fair value with a market-sentiment overlay across four markets, plus a macro-backdrop dashboard (inflation, growth, policy rates, FX).",
       features: [
@@ -842,7 +842,7 @@ const siteData = {
     {
       name: "MarketPulse",
       status: "live",
-      url: "https://debjitmukherjee1.github.io/marketpulse/",
+      url: "https://debjitmukherjee.com/marketpulse/",
       type: "MONITOR + SIM + RISK",
       summary: "A global index monitor with a Monte Carlo simulator, portfolio backtester, and risk suite (correlation matrix, rolling volatility, historical VaR) — all computed in the browser.",
       features: [
@@ -854,7 +854,7 @@ const siteData = {
     {
       name: "Ledger",
       status: "live",
-      url: "https://debjitmukherjee1.github.io/ledger/",
+      url: "https://debjitmukherjee.com/ledger/",
       type: "TRACK RECORD",
       summary: "A public, self-updating track record of every research call published — return since call, alpha vs benchmark, hit rate, upcoming earnings. Losers shown as prominently as winners; Indian calls appear once they are a year old.",
       features: [
@@ -867,7 +867,7 @@ const siteData = {
     {
       name: "Abacus",
       status: "live",
-      url: "https://debjitmukherjee1.github.io/abacus/",
+      url: "https://debjitmukherjee.com/abacus/",
       type: "TOOLKIT",
       summary: "The analyst's toolkit — six calculators (DCF with sensitivity heatmap, comps, Black-Scholes options, bond math, WACC/CAPM, SIP/compounding) computed live client-side.",
       features: [
@@ -878,7 +878,7 @@ const siteData = {
     {
       name: "Tenline",
       status: "live",
-      url: "https://debjitmukherjee1.github.io/tenline/",
+      url: "https://debjitmukherjee.com/tenline/",
       type: "FUNDAMENTALS",
       summary: "Ten years of any S&P 500 company's fundamentals — revenue, margins, FCF, ROIC, share count — charted straight from SEC filings. Ten years, ten lines, no narrative.",
       features: [
@@ -890,7 +890,7 @@ const siteData = {
     {
       name: "Tenor",
       status: "live",
-      url: "https://debjitmukherjee1.github.io/tenor/",
+      url: "https://debjitmukherjee.com/tenor/",
       type: "RATES + CREDIT",
       summary: "The rates desk on one page: the US Treasury curve and its inversions since 2000, implied forwards, real yields and breakevens, the policy rate and credit spreads, refreshed every weekday from public data.",
       features: [
@@ -902,7 +902,7 @@ const siteData = {
     {
       name: "Covenant",
       status: "live",
-      url: "https://debjitmukherjee1.github.io/covenant/",
+      url: "https://debjitmukherjee.com/covenant/",
       type: "CREDIT STRESS",
       summary: "Build a company's debt stack, then break it: covenant tests, liquidity and the maturity wall under EBITDA and rate shocks, and a recovery waterfall that finds the fulcrum security. Runs entirely in the browser.",
       features: [
@@ -914,7 +914,7 @@ const siteData = {
     {
       name: "Redline",
       status: "live",
-      url: "https://debjitmukherjee1.github.io/redline/",
+      url: "https://debjitmukherjee.com/redline/",
       type: "FILING ANALYSIS",
       summary: "Read a 10-K section or earnings-call transcript like an analyst: tone, readability and forward-looking language, plus a sentence-level redline of what changed year on year. The text never leaves your browser.",
       features: [

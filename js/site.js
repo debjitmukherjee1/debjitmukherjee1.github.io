@@ -98,7 +98,7 @@ if (window.top !== window.self) {
     return fetch(u, { cache: "no-cache", signal: ctl ? ctl.signal : undefined }).then(function (r) { clearTimeout(timer); if (!r.ok) throw 0; return r.json(); })
       .catch(function (e) { if (urls.length) return getJSON(urls); throw e; });
   }
-  var ledgerReady = window.fetch ? getJSON(["/ledger/data/calls.json", "https://debjitmukherjee1.github.io/ledger/data/calls.json"]).then(function (d) {
+  var ledgerReady = window.fetch ? getJSON(["/ledger/data/calls.json", "https://debjitmukherjee.com/ledger/data/calls.json"]).then(function (d) {
     var yearAgo = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
     CALLS = (d.calls || []).filter(function (c) { return c.series && c.series.length > 1 && !(c.market === "India" && c.call_date > yearAgo); });
     LED = {};
@@ -179,7 +179,7 @@ if (window.top !== window.self) {
       '<a href="mailto:' + esc(hero.email) + '">' + esc(hero.email) + "<span>EMAIL ↗</span></a>" +
       '<a href="' + esc(hero.linkedinUrl) + '" target="_blank" rel="noopener">LinkedIn<span>CONNECT ↗</span></a>' +
       '<a href="' + esc(hero.resumeUrl) + '" target="_blank" rel="noopener">Curriculum vitae<span>PDF ↓</span></a>' +
-      '<a href="https://debjitmukherjee1.github.io/ledger/" target="_blank" rel="noopener">Public track record<span>LEDGER ↗</span></a>' +
+      '<a href="https://debjitmukherjee.com/ledger/" target="_blank" rel="noopener">Public track record<span>LEDGER ↗</span></a>' +
       '<a href="access">Request the Indian notes<span>RECRUITERS</span></a></div></div>' +
       '<p class="wordmark" aria-hidden="true">' + esc(first) + " <em>" + esc(last) + "</em></p></div>" +
       '<footer class="foot"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px"><p>© ' + new Date().getFullYear() + " " + esc(hero.name) + ". Student valuation work from public filings, published for learning and discussion. Nothing on this site is a recommendation to buy, sell or hold any security, or investment advice. I am not registered with SEBI as a research analyst or investment adviser, or with any other regulator. Notes on Indian listed companies carry no public rating or price target until their 12-month horizon has ended. Check each note for its holdings disclosure. Visits are counted with Google Analytics, without advertising features.</p><p>" + esc(hero.personalLine || "") + "</p></div></footer>";
@@ -271,7 +271,7 @@ if (window.top !== window.self) {
       (m.note ? '<a class="btn btn-solid" href="access?note=' + encodeURIComponent(m.tk || "") + '">Request the full note <span class="arr">↗</span></a>' : "") +
       (s.fileUrl ? '<a class="btn btn-solid" href="' + esc(s.fileUrl) + '" target="_blank" rel="noopener">' + esc(s.fileLabel || "Read the report") + ' <span class="arr">↗</span></a>' : "") +
       (s.fileUrl2 ? '<a class="btn" href="' + esc(s.fileUrl2) + '" download>' + esc(s.fileLabel2 || "Download the model") + " ↓</a>" : "") +
-      (call ? '<a class="btn" href="https://debjitmukherjee1.github.io/ledger/" target="_blank" rel="noopener">Track record ↗</a>' : "") + "</div>" +
+      (call ? '<a class="btn" href="https://debjitmukherjee.com/ledger/" target="_blank" rel="noopener">Track record ↗</a>' : "") + "</div>" +
       '<p class="note">' + esc("Student valuation work from public filings, published for learning and discussion. Nothing on this site is a recommendation to buy, sell or hold any security, or investment advice. I am not registered with SEBI as a research analyst or investment adviser, or with any other regulator. Notes on Indian listed companies carry no public rating or price target until their 12-month horizon has ended. Check each note for its holdings disclosure.") + " Prices are daily closes from Ledger.</p>";
     openSheet("Research · " + (m.tk || "Macro"), html, function () { if (call) bigChart(m.note ? Object.assign({}, call, { target: null }) : call, $("#bc")); });
     if (PAGE === "research") history.replaceState(null, "", "#" + m.id);

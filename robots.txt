@@ -3,4 +3,4 @@ Allow: /
 Disallow: /private/
 Disallow: /scripts/
 
-Sitemap: https://debjitmukherjee1.github.io/sitemap.xml
+Sitemap: https://debjitmukherjee.com/sitemap.xml

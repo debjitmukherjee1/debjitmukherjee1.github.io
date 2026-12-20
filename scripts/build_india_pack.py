@@ -16,7 +16,7 @@ import datetime, html, json, os, re, subprocess, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 PRIV = os.path.normpath(os.path.join(HERE, "..", "..", "PRIVATE"))
 PACK = os.path.join(PRIV, "India Research Pack")
-LEDGER = "https://debjitmukherjee1.github.io/ledger/data/calls.json"
+LEDGER = "https://debjitmukherjee.com/ledger/data/calls.json"
 CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
 
 

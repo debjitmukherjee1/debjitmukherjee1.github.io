@@ -106,7 +106,7 @@ function renderRecord() {
     '<p class="rec-cap">calls logged in public at the price on the day, including the ones that went wrong.</p>' +
     '<dl class="rec-row"><div><dt>Companies</dt><dd>' + companies + "</dd></div><div><dt>First call</dt><dd>" + esc(DM.fmtDate(first)) + "</dd></div><div><dt>Record so far</dt><dd>" + months + (months === 1 ? " month" : " months") + "</dd></div><div><dt>Target horizon</dt><dd>12 months</dd></div></dl>" +
     '<p class="note" style="margin-inline:auto;text-align:center;max-width:62ch">Targets are 12-month, and the oldest call is ' + months + " months old, so it is too early to judge accuracy. Every call stays on the log and is compared with its local index; Indian calls join it once they are a year old. " +
-    '<a href="https://debjitmukherjee1.github.io/ledger/" target="_blank" rel="noopener" style="text-decoration:underline">Open the log</a>' + (updated ? " · prices updated " + esc(updated) : "") + ".</p>";
+    '<a href="https://debjitmukherjee.com/ledger/" target="_blank" rel="noopener" style="text-decoration:underline">Open the log</a>' + (updated ? " · prices updated " + esc(updated) : "") + ".</p>";
   const lv = $("#h-live"); if (lv) lv.textContent = CALLS.length + " calls logged in public";
 }
 function renderTools() {
