@@ -69,6 +69,13 @@ if (window.top !== window.self) {
   });
   var COVERED = MODELS.filter(function (m) { return !m.macro; });                 // every company with a note
   var RATED = MODELS.filter(function (m) { return !m.macro && !m.note; });        // companies that carry a rating (US)
+  // inner-page titles: a line with a fact in it instead of the page's name (built from the data, so counts stay true)
+  (function pageTitles() {
+    var h = document.querySelector(".page-head h1[data-say]"); if (!h) return;
+    var k = h.getAttribute("data-say"), n = { research: MODELS.length, tools: (D.tools || []).length, lab: (D.workbench || []).length }[k];
+    var t = { research: n + " notes. Every US call marked to market.", tools: n + " apps I built for my own research. Free to use.", lab: n + " calculators. Your numbers, worked out live." }[k];
+    if (n && t) h.textContent = t;
+  })();
   function rClass(r) { return "r-" + (r && r !== "NOTE" ? r.toLowerCase() : "macro"); }
   function pill(r) { return '<span class="pill ' + rClass(r) + '">' + esc(r === "NOTE" ? "Valuation note" : (r || "Macro")) + "</span>"; }
   function num(sv) { var x = parseFloat(String(sv || "").replace(/[^\d.]/g, "")); return isFinite(x) ? x : null; }
@@ -88,7 +95,7 @@ if (window.top !== window.self) {
     else if (r === "REDUCE") out = implied > 5;
     return out ? { implied: implied, price: c.live_price, cur: c.currency === "INR" ? "₹" : "$", asof: c.as_of } : null;
   }
-  function reviewPill(m) { return review(m) ? '<span class="pill r-review" title="The price has moved through this rating since it was set">Under review</span>' : ""; }
+  function reviewPill(m) { var rv = review(m); return rv ? '<span class="pill r-review" title="Since this ' + esc(m.rating) + ' was set the price has moved to ' + rv.cur + Number(rv.price).toLocaleString() + ', where the published fair value implies ' + pct(rv.implied) + '. A follow-up note will re-rate it.">Price moved · ' + pct(rv.implied, 0) + ' to fair value</span>' : ""; }
 
   /* ---------- live data ------------------------------------------------- */
   var LED = null, CALLS = [];
@@ -174,16 +181,90 @@ if (window.top !== window.self) {
     var first = (hero.name || "").split(" ")[0], last = (hero.name || "").split(" ").slice(1).join(" ");
     var c = document.createElement("section");
     c.className = "contact"; c.id = "contact"; c.setAttribute("aria-labelledby", "contact-title");
-    c.innerHTML = '<div class="wrap"><div class="contact-top"><div><p class="sec-label mono">Contact</p><h2 class="display" id="contact-title">Get in touch.</h2></div>' +
+    var coffee = "Let’s get coffee.";
+    c.innerHTML = '<div class="ct-marquee" aria-hidden="true"><div class="ct-track">' + new Array(7).join('<span>' + coffee.replace("coffee.", "<em>coffee.</em>") + '</span>') + '</div></div>' +
+      '<div class="wrap"><div class="contact-top">' +
+      '<div class="ct-copy"><h2 class="ct-title" id="contact-title">Get in touch.</h2>' +
+      '<p class="ct-lede">I’m looking for equity research and investment banking internships. If you have twenty minutes, I’d like to hear how you would have rated one of my calls.</p>' +
       '<div class="contact-links" data-r>' +
       '<a href="mailto:' + esc(hero.email) + '">' + esc(hero.email) + "<span>EMAIL ↗</span></a>" +
       '<a href="' + esc(hero.linkedinUrl) + '" target="_blank" rel="noopener">LinkedIn<span>CONNECT ↗</span></a>' +
       '<a href="' + esc(hero.resumeUrl) + '" target="_blank" rel="noopener">Curriculum vitae<span>PDF ↓</span></a>' +
       '<a href="https://debjitmukherjee.com/ledger/" target="_blank" rel="noopener">Public track record<span>LEDGER ↗</span></a>' +
       '<a href="access">Request the Indian notes<span>RECRUITERS</span></a></div></div>' +
-      '<p class="wordmark" aria-hidden="true">' + esc(first) + " <em>" + esc(last) + "</em></p></div>" +
+      '<div class="ec-stage" id="ec-stage">' +
+        '<button class="ecard" id="ecard" type="button" aria-pressed="false" aria-label="Calling card for ' + esc(hero.name) + '. Press to turn it over.">' +
+        '<span class="ec-in">' +
+          '<span class="ec-face ec-front"><svg class="ec-guil" id="ec-guil-f" viewBox="0 0 856 540" preserveAspectRatio="none" aria-hidden="true"></svg><span class="ec-micro" aria-hidden="true"></span>' +
+            '<span class="ec-top"><span>Independent equity research</span><span>No. ' + ("000" + COVERED.length).slice(-4) + '</span></span>' +
+            '<span class="ec-chip" aria-hidden="true"></span><span class="ec-mono" aria-hidden="true">' + esc((first[0] || "") + (last[0] || "")) + '</span>' +
+            '<span class="ec-name">' + esc(hero.name) + '</span><span class="ec-role">Equity research · Kolkata</span><span class="ec-glare" aria-hidden="true"></span></span>' +
+          '<span class="ec-face ec-back"><svg class="ec-guil" id="ec-guil-b" viewBox="0 0 856 540" preserveAspectRatio="none" aria-hidden="true"></svg>' +
+            '<span class="ec-rows"><span><i>Coverage</i>' + COVERED.length + ' companies · ' + RATED.length + ' rated</span><span><i>Email</i>' + esc(hero.email) + '</span><span><i>LinkedIn</i>in/debjit-mukherjee101</span><span><i>Study</i>B.Com (Hons), Amity Kolkata · CFA L1</span></span>' +
+            '<span class="ec-sig">On the record.</span><span class="ec-glare" aria-hidden="true"></span></span>' +
+        '</span></button>' +
+        '<p class="ec-hint mono">' + (matchMedia("(pointer: fine)").matches ? "Tilt it · click to turn it over" : "Tap to turn it over") + '</p>' +
+        '<p class="ec-note">The engraving is drawn from the coverage: ' + COVERED.length + ' loops for ' + COVERED.length + ' companies, ' + RATED.length + ' petals for ' + RATED.length + ' rated calls.</p>' +
+      '</div></div></div>' +
       '<footer class="foot"><div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 32px"><p>© ' + new Date().getFullYear() + " " + esc(hero.name) + ". Student valuation work from public filings, published for learning and discussion. Nothing on this site is a recommendation to buy, sell or hold any security, or investment advice. I am not registered with SEBI as a research analyst or investment adviser, or with any other regulator. Notes on Indian listed companies carry no public rating or price target until their 12-month horizon has ended. Check each note for its holdings disclosure. Visits are counted with Google Analytics, without advertising features.</p><p>" + esc(hero.personalLine || "") + "</p></div></footer>";
     document.body.appendChild(c);
+    engraveCard(COVERED.length, RATED.length);
+  }
+
+
+  /* ---------- the engraved calling card (contact, every page) ------------
+     Guilloché bands are hypotrochoids drawn from the coverage counts: one loop
+     per company in the outer rosette, one petal per rated call inside. The card
+     tilts toward the pointer on a spring and turns over when pressed. */
+  function engraveCard(nLoops, nPetals) {
+    var card = $("#ecard"), stage = $("#ec-stage"); if (!card) return;
+    var NS = "http://www.w3.org/2000/svg";
+    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+    function hypo(R, r, d, cx, cy, rot) {
+      var k = (R - r) / r, turns = r / gcd(Math.round(R), Math.round(r)), N = Math.max(700, Math.round(turns * 180)), out = "";
+      for (var i = 0; i <= N; i++) { var t = i / N * Math.PI * 2 * turns;
+        out += (i ? "L" : "M") + (cx + (R - r) * Math.cos(t + rot) + d * Math.cos(k * t + rot)).toFixed(1) + " " + (cy + (R - r) * Math.sin(t + rot) - d * Math.sin(k * t + rot)).toFixed(1); }
+      return out;
+    }
+    function el(tag, attrs, parent) { var n = document.createElementNS(NS, tag); for (var a in attrs) n.setAttribute(a, attrs[a]); if (parent) parent.appendChild(n); return n; }
+    function draw(svg, cx, cy, sc, dense) {
+      var gid = "ecg-" + svg.id, defs = el("defs", {}, svg), g = el("linearGradient", { id: gid, x1: 0, y1: 0, x2: 1, y2: 1 }, defs);
+      [["0", "#e9dfc6", ".6"], [".5", "#9db0c6", ".38"], ["1", "#c7aa6f", ".55"]].forEach(function (st) { el("stop", { offset: st[0], "stop-color": st[1], "stop-opacity": st[2] }, g); });
+      var L = Math.max(nLoops, 5), P = Math.max(nPetals, 5), stroke = "url(#" + gid + ")";
+      for (var j = 0; j < (dense ? 9 : 6); j++) el("path", { d: hypo(230 * sc, 230 * sc / L * 4, (58 + j * 7) * sc, cx, cy, j * .012), stroke: stroke, "stroke-width": j % 3 ? .35 : .6 }, svg);
+      for (j = 0; j < 5; j++) el("path", { d: hypo(96 * sc, 96 * sc / P * 5, (30 + j * 5) * sc, cx, cy, j * .02), stroke: stroke, "stroke-width": .4 }, svg);
+      var w = "";
+      for (j = 0; j < 3; j++) { w += "M24 " + (40 + j * 5); for (var x = 24; x <= 832; x += 4) w += "L" + x + " " + (40 + j * 5 + Math.sin(x / 14 + j) * 3).toFixed(1); }
+      for (j = 0; j < 3; j++) { w += "M24 " + (500 - j * 5); for (x = 24; x <= 832; x += 4) w += "L" + x + " " + (500 - j * 5 + Math.sin(x / 14 + j + 1) * 3).toFixed(1); }
+      el("path", { d: w, stroke: stroke, "stroke-width": .4, opacity: .7 }, svg);
+    }
+    draw($("#ec-guil-f"), 640, 270, 1, true);
+    draw($("#ec-guil-b"), 690, 300, .8, false);
+    $(".ec-micro", card).textContent = new Array(41).join("ON THE RECORD \u00b7 " + (D.hero.name || "").toUpperCase() + " \u00b7 EQUITY RESEARCH \u00b7 ");
+    // tilt on a spring (no library needed, so it works on every page)
+    var cur = { rx: 0, ry: 0, mx: 50, my: 50 }, goal = { rx: 0, ry: 0, mx: 50, my: 50 }, vel = { rx: 0, ry: 0, mx: 0, my: 0 }, running = false, fine = matchMedia("(pointer: fine)").matches, t0 = performance.now();
+    function tick(now) {
+      var idle = !fine && !card.classList.contains("active");
+      if (idle && !REDUCED) { var t = (now - t0) / 1000; goal.ry = Math.sin(t * .9) * 8; goal.rx = Math.cos(t * .7) * 4; goal.mx = 50 + Math.sin(t * .9) * 20; goal.my = 40 + Math.cos(t * .7) * 10; }
+      var moving = false;
+      for (var k in cur) { var f = (goal[k] - cur[k]) * .09; vel[k] = vel[k] * .78 + f; cur[k] += vel[k]; if (Math.abs(vel[k]) > .01 || Math.abs(goal[k] - cur[k]) > .02) moving = true; }
+      card.style.setProperty("--rx", cur.rx.toFixed(2) + "deg"); card.style.setProperty("--ry", cur.ry.toFixed(2) + "deg");
+      card.style.setProperty("--mx", cur.mx.toFixed(1) + "%"); card.style.setProperty("--my", cur.my.toFixed(1) + "%");
+      if (moving || idle) requestAnimationFrame(tick); else running = false;
+    }
+    function kick() { if (!running) { running = true; requestAnimationFrame(tick); } }
+    if (!REDUCED) {
+      stage.addEventListener("pointermove", function (e) {
+        var b = card.getBoundingClientRect(), px = Math.min(1, Math.max(0, (e.clientX - b.left) / b.width)), py = Math.min(1, Math.max(0, (e.clientY - b.top) / b.height));
+        card.classList.add("active"); goal.rx = (.5 - py) * 16; goal.ry = (px - .5) * 22; goal.mx = px * 100; goal.my = py * 100; kick();
+      });
+      stage.addEventListener("pointerleave", function () { card.classList.remove("active"); goal.rx = goal.ry = 0; goal.mx = goal.my = 50; kick(); });
+      if (!fine && "IntersectionObserver" in window) new IntersectionObserver(function (en) { if (en[0].isIntersecting) kick(); }).observe(stage);
+    }
+    card.addEventListener("click", function () { var on = card.getAttribute("aria-pressed") !== "true"; card.setAttribute("aria-pressed", on); card.classList.toggle("flipped", on); });
+    // the coffee line drifts, and leans into the scroll
+    var mq = $(".ct-track");
+    // (the scroll skew on the marquee was cut in the motion trim)
   }
 
   /* ---------- theme, nav behaviour, clocks ------------------------------ */
@@ -260,7 +341,7 @@ if (window.top !== window.self) {
         (m.note ? '<span class="fv">Full note on request · public from ' + esc(fmtDate(m.revealAfter)) + "</span>" : (s.targetPrice || s.impliedValue ? '<span class="fv">' + esc(s.targetPrice || s.impliedValue) + "</span>" : "")) +
         (!m.note && !m.macro && asOf(m) ? '<span class="mono mute">' + esc(asOf(m)) + "</span>" : "") + (m.kind ? '<span class="mono mute">' + esc(m.kind) + "</span>" : "") + "</div>" +
       (call ? '<div class="big-chart"><div id="bc"></div><div class="chart-stats"><div><small>Since the call</small><b class="' + cls(call.return_pct) + '">' + pct(call.return_pct) + "</b></div><div><small>" + esc(call.benchmark) + '</small><b>' + pct(call.benchmark_return_pct) + "</b></div><div><small>Called " + esc(fmtDate(call.call_date)) + "</small><b>" + (call.currency === "INR" ? "₹" : "$") + Number(call.price_at_call).toLocaleString() + "</b></div></div></div>" : "") +
-      (review(m) ? (function (rv) { return '<p class="sheet-flag">Under review. Since this rating was set the price has moved to ' + rv.cur + Number(rv.price).toLocaleString() + " (" + esc(fmtDate(rv.asof)) + "), where the published fair value implies " + pct(rv.implied) + ". That is outside the " + esc(m.rating) + " band; the rating has not yet been updated.</p>"; })(review(m)) : "") +
+      (review(m) ? (function (rv) { return '<p class="sheet-flag">Price moved. Since this rating was set the price has moved to ' + rv.cur + Number(rv.price).toLocaleString() + " (" + esc(fmtDate(rv.asof)) + "), where the published fair value implies " + pct(rv.implied) + ". That is outside the " + esc(m.rating) + " band; the rating changes only through a published follow-up note.</p>"; })(review(m)) : "") +
       (m.note ? '<p class="sheet-flag">The full note on this Indian listed company, with its valuation, price target and Excel model, is shared privately with recruiters and employers on request. It is published here, with its outcome, once its 12-month horizon ends on ' + esc(fmtDate(m.revealAfter)) + '. Until then it carries no public rating or target. I am not registered with SEBI as a research analyst.</p>' : "") +
       (m.matured ? '<p class="sheet-flag">Matured call. This note was shared privately while it was live and published once its 12-month horizon ended on ' + esc(fmtDate(m.revealAfter)) + '. It is a historical record, not a current view or a recommendation.</p>' : "") +
       '<p class="quote">' + esc(s.thesis) + "</p>" +
@@ -367,7 +448,7 @@ if (window.top !== window.self) {
       var page = (t.page || "index.html").replace(".html", ""); if (page === "index") page = "./";
       var m = MODELS.filter(function (x) { return x.tk === t.label; })[0];
       if (m && m.note) t = { label: t.label, value: "VALUATION NOTE · " + m.date.toUpperCase(), direction: "flat" };
-      else if (m && review(m)) t = { label: t.label, value: t.value + " · UNDER REVIEW", direction: t.direction };
+      else if (m && review(m)) t = { label: t.label, value: t.value + " · PRICE MOVED", direction: t.direction };
       return '<a href="' + esc(m ? "research#" + m.id : page + (t.sectionId ? "#" + t.sectionId : "")) + '"' + (m ? ' data-open="' + esc(m.id) + '"' : "") + '><i class="' + esc(t.direction) + '">' + (glyph[t.direction] || "■") + "</i><b>" + esc(t.label) + "</b>" + esc(t.value) + "</a>";
     }).join("");
     var paused = host.classList.contains("paused");
@@ -545,7 +626,7 @@ if (window.top !== window.self) {
     // coverage dashboard
     var dist = $("#lib-dist"); if (dist) {
       var india = COVERED.filter(function (m) { return m.market === "India"; }).length;
-      dist.innerHTML = '<h3 class="mono mute">Ratings across ' + RATED.length + " US companies · India notes carry no rating</h3>" + distHTML(RATED) +
+      dist.innerHTML = '<h3 class="mono mute say">Ratings across ' + RATED.length + " US companies · India notes carry no rating</h3>" + distHTML(RATED) +
         '<dl class="keys" style="margin-top:22px"><div><dt>India</dt><dd>' + india + "</dd></div><div><dt>United States</dt><dd>" + (COVERED.length - india) + "</dd></div><div><dt>Sectors</dt><dd>" + (sectors.length - 1) + "</dd></div><div><dt>Macro notes</dt><dd>" + (MODELS.length - RATED.length) + "</dd></div></dl>";
     }
     var lad = $("#lib-ladder"); if (lad) {
@@ -600,7 +681,7 @@ if (window.top !== window.self) {
     $$(".sec-title, .contact .display, .lab-intro h2").forEach(function (t) {
       gsap.from(t, { opacity: 0, y: 50, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: t, start: "top 90%", once: true } });
     });
-    if ($(".wordmark")) gsap.from(".wordmark", { yPercent: 40, opacity: 0, ease: "none", scrollTrigger: { trigger: ".wordmark", start: "top bottom", end: "bottom bottom", scrub: true } });
+    if ($("#ec-stage")) gsap.from("#ec-stage", { y: 120, opacity: 0, duration: 1.6, ease: "expo.out", scrollTrigger: { trigger: "#ec-stage", start: "top 88%" } });
     $$(".dist").forEach(function (d) { gsap.from(d.children, { scaleX: 0, duration: 1, ease: "power3.out", stagger: .08, scrollTrigger: { trigger: d, start: "top 88%", once: true } }); });
     reveal(document);
     setTimeout(function () { root.classList.add("loaded"); }, 3200);

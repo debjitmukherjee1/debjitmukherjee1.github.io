@@ -35,7 +35,7 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,72,300..500;1,72,300..500&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css?v=128">
   <script>
     (function (d) {
@@ -55,7 +55,7 @@
 
     <header class="page-head">
       <div class="wrap page-head-row">
-        <div><p class="sec-label mono">Debjit Mukherjee · Research</p><h1 class="display">Research</h1></div>
+        <div><p class="sec-label mono">Debjit Mukherjee · Research</p><h1 class="display say-title" data-say="research">Research</h1></div>
         <p class="lede">The full library: every rated note and macro study, each with the model behind it. Sort it, filter it, or open a name for the thesis and the price since the call.</p>
       </div>
     </header>
@@ -70,7 +70,7 @@
         </div>
         <div class="dash">
           <div class="panel" id="lib-dist" data-r></div>
-          <div class="panel" data-r><h3 class="mono mute" style="margin-bottom:14px">Fair value against the price at publication · click a bar</h3><div class="scatter" id="lib-ladder" style="border:0;padding:0;background:none"></div></div>
+          <div class="panel" data-r><h3 class="mono mute say" style="margin-bottom:14px">Fair value against the price at publication · click a bar</h3><div class="scatter" id="lib-ladder" style="border:0;padding:0;background:none"></div></div>
         </div>
         <div id="lib-tools">
           <div class="toolbar">
@@ -109,6 +109,7 @@
           <div><span class="pill r-reduce">Reduce</span><div><b>Below zero</b><p>Fair value plus the dividend sits under today's price.</p></div></div>
         </div>
         <p class="band-note" data-r><b>Why most calls land on Hold or Reduce.</b> The bands are set against the cost of equity, and most of the US names I cover trade at around 25 to 45 times earnings with the 10-year near 5%. At those prices a great business can still be priced to return less than its hurdle, which is usually the point the note makes. When a single input (beta, the equity risk premium, one year's EPS) would move a call across a band, the summary says so and gives both values.</p>
+        <p class="band-note" data-r><b>What "Price moved" means.</b> Ratings are fixed on the day they are published, but prices are marked every weekday. When the price moves far enough that my published fair value would now sit in a different band, the call is flagged with the return it implies today. The rating itself changes only through a published follow-up note, and the original call stays on the record either way.</p>
       </div>
     </section>
     <section class="sec" id="pipeline-sec" aria-labelledby="pipeline-sec-title">
@@ -131,6 +132,6 @@
   <script src="js/vendor/ScrollTrigger.min.js"></script>
   <script src="js/vendor/lenis.min.js"></script>
   <script src="js/data.js?v=21"></script>
-  <script src="js/site.js?v=125"></script>
+  <script src="js/site.js?v=126"></script>
 </body>
 </html>

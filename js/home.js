@@ -39,7 +39,23 @@ const root = document.documentElement;
 const ARROW = '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6" stroke="currentColor" stroke-width="1.4"/></svg>';
 
 /* ---------- content -------------------------------------------------------- */
+// The five chapters are the calls that have moved furthest from their benchmark since publication,
+// right or wrong, so the home page shows the misses beside the hits. Before prices load, the
+// colour rotation below stands in (same count, so the scroll scene never changes length).
+function moved(m) { const c = (DM.led() || {})[m.tk]; return c && c.rating === m.rating && c.return_pct != null && c.benchmark_return_pct != null ? c.return_pct - c.benchmark_return_pct : null; }
 function chapters() {
+  const byMove = DM.RATED.filter(m => m.tk && moved(m) != null).sort((a, b) => Math.abs(moved(b)) - Math.abs(moved(a)));
+  if (byMove.length >= 5) return byMove.slice(0, 5);
+  return rotation();
+}
+function verdict(m) {
+  const x = moved(m); if (x == null) return "";
+  const c = DM.led()[m.tk], pts = (x > 0 ? "+" : "−") + Math.abs(x).toFixed(1) + " pts against the " + (c.benchmark || "index");
+  const dir = m.rating === "REDUCE" ? -1 : (m.rating === "BUY" || m.rating === "ACCUMULATE") ? 1 : 0;
+  if (dir) return pts + (x * dir > 0 ? ". The call was right." : ". The call was wrong.");
+  return pts + ". A HOLD expects roughly the market, so this one " + (Math.abs(x) > 10 ? "missed." : "is close.");
+}
+function rotation() {
   // two rounds of REDUCE → BUY-rated → HOLD, newest first within each, so the world keeps changing colour
   const withCall = DM.RATED.filter(m => m.tk);     // US notes; Indian notes carry no rating
   const g = { R: withCall.filter(m => m.rating === "REDUCE"), B: withCall.filter(m => m.rating === "BUY" || m.rating === "ACCUMULATE"), H: withCall.filter(m => m.rating === "HOLD") };
@@ -54,7 +70,9 @@ function renderIntro() {
   $("#h-cta").innerHTML = '<a class="btn btn-solid" href="research">Read the research <span class="arr">↗</span></a>' +
     '<a class="btn btn-ghost" href="' + esc(hero.resumeUrl) + '" target="_blank" rel="noopener">Download CV</a>' +
     '<span class="h-links"><a class="h-cv-link" href="' + esc(hero.resumeUrl) + '" target="_blank" rel="noopener">CV</a><a href="mailto:' + esc(hero.email) + '">Email</a><a href="' + esc(hero.linkedinUrl) + '" target="_blank" rel="noopener">LinkedIn</a></span>';
-  $("#h-status").innerHTML = '<p class="h-who">' + esc(hero.status || "") + '</p><p class="h-seek">' + esc(hero.seeking || "Open to opportunities") + "</p>";
+  // proof before prose: the counts come from data.js, so they stay true as coverage grows
+  const proof = [[DM.COVERED.length, "companies covered"], [DM.RATED.filter(m => m.tk).length, "rated US calls"], [(D.deals || []).length, "M&A breakdowns"], [(D.tools || []).length + (D.workbench || []).length, "tools and calculators"]].filter(p => p[0]);
+  $("#h-status").innerHTML = '<p class="h-legend" hidden><i aria-hidden="true"></i>Each ridge is one of my US calls. The gold sheet is the S&amp;P 500 over the same days: a crest above it beat the market.</p><p class="h-proof">' + proof.map(p => "<span><b>" + esc(String(p[0])) + "</b> " + esc(p[1]) + "</span>").join("") + '</p><p class="h-who">' + esc(hero.status || "") + '</p>' + (hero.statusShort ? '<p class="h-who-s">' + esc(hero.statusShort) + "</p>" : "") + '<p class="h-seek">' + esc(hero.seeking || "Open to opportunities") + "</p>";
   fitWord();
 }
 function fitWord() {
@@ -73,13 +91,14 @@ function renderCalls(list) {
     const s = m.src;
     return '<article class="call-ch" data-i="' + i + '" data-rating="' + esc(m.rating) + '" aria-labelledby="cc-h' + i + '">' +
       '<h3 class="sr-only" id="cc-h' + i + '">Call ' + (i + 1) + " of " + list.length + ": " + esc(m.name) + " (" + esc(m.tk) + "), " + esc(m.rating) + "</h3>" +
-      '<p class="cc-top mono"><b>Call ' + ("0" + (i + 1)).slice(-2) + " / " + ("0" + list.length).slice(-2) + "</b><span>" + esc([m.sector, m.market, m.date].join(" · ")) + "</span></p>" +
+      '<p class="cc-top mono"><b>Call ' + ("0" + (i + 1)).slice(-2) + " / " + ("0" + list.length).slice(-2) + "</b><span>" + esc([m.sector, m.market, m.date].join(" · ")) + '</span><span class="cc-why">' + (moved(m) != null ? "Picked by size of move since the call, right or wrong" : "") + "</span></p>" +
       '<div class="cc-tk" aria-hidden="true" style="--n:' + m.tk.length + '">' + esc(m.tk).split("").map(ch => '<span><i>' + esc(ch) + "</i></span>").join("") + "</div>" +
       '<div class="cc-side glass"><span class="cc-stamps"><span class="stamp s-' + m.rating.toLowerCase() + '">' + esc(m.rating) + '</span><span class="cc-asof mono" data-asof="' + esc(m.id) + '">' + esc(m.date ? "Published " + m.date : "") + "</span></span>" +
       '<p class="cc-name">' + esc(m.name) + "</p>" +
       '<p class="cc-thesis">' + esc(s.thesis) + "</p>" +
       '<dl class="cc-nums"><div><dt>Fair value</dt><dd>' + esc(m.fv || "—") + "</dd></div><div><dt>Against price</dt><dd>" + (m.upside == null ? "—" : pct(m.upside)) + "</dd></div>" +
       '<div class="cc-live" hidden><dt>Since the call</dt><dd data-since="' + esc(m.id) + '">—</dd></div><div class="cc-live" hidden><dt data-bench-l="' + esc(m.id) + '">Benchmark</dt><dd data-bench="' + esc(m.id) + '">—</dd></div></dl>' +
+      (verdict(m) ? '<p class="cc-verdict">' + esc(verdict(m)) + "</p>" : "") +
       '<button class="btn btn-solid" type="button" data-open="' + esc(m.id) + '">Open the note <span class="arr">↗</span></button></div></article>';
   }).join("") +
     '<article class="call-ch call-more" data-i="' + list.length + '" data-rating="open"><p class="cc-top mono"><b>And the rest</b><span>' + DM.MODELS.length + ' notes · every model attached</span></p><h3 class="sr-only">All ' + DM.COVERED.length + ' companies covered</h3><div class="cc-tk cc-tk-sm" aria-hidden="true" style="--n:2"><span><i>' + DM.COVERED.length + '</i></span></div><div class="cc-side"><p class="cc-name">companies covered</p><p class="cc-thesis">Banks on excess return. Conglomerates on sum of the parts. Staples on dividends. US names are rated against the bond yield; Indian notes are shared privately and published in full once their 12-month horizon ends.</p><a class="btn btn-solid" href="research">The full library <span class="arr">↗</span></a></div></article>';
@@ -93,7 +112,7 @@ function fillCalls() {
     set('[data-since="' + m.id + '"]', pct(c.return_pct)); set('[data-bench="' + m.id + '"]', pct(c.benchmark_return_pct)); set('[data-bench-l="' + m.id + '"]', c.benchmark);
     set('[data-asof="' + m.id + '"]', DM.asOf(m));
     const art = $('.call-ch[data-i="' + list.indexOf(m) + '"]');
-    if (art) { $$(".cc-live", art).forEach(n => { n.hidden = false; }); if (DM.review(m)) { const st = $(".cc-stamps", art); if (st && !$(".r-review", st)) st.insertAdjacentHTML("beforeend", '<span class="pill r-review">Under review</span>'); } }
+    if (art) { $$(".cc-live", art).forEach(n => { n.hidden = false; }); if (DM.review(m)) { const st = $(".cc-stamps", art); if (st && !$(".r-review", st)) { const rv = DM.review(m); st.insertAdjacentHTML("beforeend", '<span class="pill r-review" title="Today\'s price implies ' + pct(rv.implied) + ' on the published fair value. A follow-up note will re-rate it.">Price moved · ' + pct(rv.implied, 0) + ' to fair value</span>'); } } }
   });
 }
 function renderRecord() {
@@ -102,19 +121,34 @@ function renderRecord() {
   const first = CALLS.map(c => c.call_date).sort()[0], updated = DM.led()._updated;
   const months = Math.max(1, Math.round((Date.now() - Date.parse(first + "T00:00:00Z")) / (30.44 * 864e5)));
   const companies = new Set(CALLS.map(c => c.ticker)).size;
-  host.innerHTML = '<p class="rec-big"><span class="count" data-to="' + CALLS.length + '">' + CALLS.length + '</span></p>' +
-    '<p class="rec-cap">calls logged in public at the price on the day, including the ones that went wrong.</p>' +
-    '<dl class="rec-row"><div><dt>Companies</dt><dd>' + companies + "</dd></div><div><dt>First call</dt><dd>" + esc(DM.fmtDate(first)) + "</dd></div><div><dt>Record so far</dt><dd>" + months + (months === 1 ? " month" : " months") + "</dd></div><div><dt>Target horizon</dt><dd>12 months</dd></div></dl>" +
-    '<p class="note" style="margin-inline:auto;text-align:center;max-width:62ch">Targets are 12-month, and the oldest call is ' + months + " months old, so it is too early to judge accuracy. Every call stays on the log and is compared with its local index; Indian calls join it once they are a year old. " +
+  // call alpha as the Ledger defines it: return minus the index, signed by the call (BUY/ACCUMULATE +1, REDUCE −1); HOLDs excluded
+  const dirOf = r => r === "REDUCE" ? -1 : (r === "BUY" || r === "ACCUMULATE") ? 1 : 0;
+  const dirn = CALLS.filter(c => dirOf(c.rating) && c.return_pct != null && c.benchmark_return_pct != null).map(c => (c.return_pct - c.benchmark_return_pct) * dirOf(c.rating));
+  const alpha = dirn.length ? dirn.reduce((a, b) => a + b, 0) / dirn.length : null, right = dirn.filter(x => x > 0).length;
+  const closed = CALLS.filter(c => c.status === "closed"), hits = closed.filter(c => c.hit).length;
+  const big = alpha == null ? '<span class="count" data-to="' + CALLS.length + '">' + CALLS.length + "</span>"
+    : (alpha < 0 ? "−" : "+") + '<span class="count" data-to="' + Math.abs(alpha).toFixed(1) + '">' + Math.abs(alpha).toFixed(1) + "</span><em>pts</em>";
+  host.innerHTML = '<p class="rec-big">' + big + "</p>" +
+    '<p class="rec-cap">' + (alpha == null ? "calls logged in public at the price on the day, including the ones that went wrong." : "average call alpha against the index. " + right + " of " + dirn.length + " directional calls have moved the way I said.") + "</p>" +
+    '<dl class="rec-row"><div><dt>Calls logged</dt><dd>' + CALLS.length + "</dd></div><div><dt>Closed calls that hit target</dt><dd>" + hits + " of " + closed.length + "</dd></div><div><dt>First call</dt><dd>" + esc(DM.fmtDate(first)) + "</dd></div><div><dt>Target horizon</dt><dd>12 months</dd></div></dl>" +
+    '<p class="note" style="margin-inline:auto;text-align:center;max-width:62ch">Early days: targets are 12-month and the oldest call is ' + months + " months old. HOLDs carry no direction, so they are left out of call alpha, as on the Ledger. Every call stays on the log, " + companies + " companies so far, each compared with its local index; Indian calls join once they are a year old. " +
     '<a href="https://debjitmukherjee.com/ledger/" target="_blank" rel="noopener" style="text-decoration:underline">Open the log</a>' + (updated ? " · prices updated " + esc(updated) : "") + ".</p>";
   const lv = $("#h-live"); if (lv) lv.textContent = CALLS.length + " calls logged in public";
 }
 function renderTools() {
   const host = $("#h-tools-track"); if (!host) return;
   const tools = (D.tools || []), bench = (D.workbench || []);
-  host.innerHTML = '<div class="tp tp-lead"><p class="sec-label mono">Tools</p><h2>I also build<br>the <em>software.</em></h2><p>' + tools.length + " live apps and " + bench.length + ' calculators. Free, in the browser, no sign-up.</p><p class="mono mute tp-hint">Keep scrolling →</p></div>' +
-    tools.map((t, i) => '<a class="tp" href="' + esc(t.url) + '" target="_blank" rel="noopener" style="--tilt:' + (i % 2 ? 1.6 : -1.6) + 'deg"><div class="tp-shot"><div class="tp-bar"><i></i><i></i><i></i><span>' + esc(t.url.replace("https://", "")) + '</span></div><img src="assets/images/tools/' + esc(t.name.toLowerCase()) + '.jpg" alt="Screenshot of ' + esc(t.name) + '" loading="lazy" data-fallback="self"></div><div class="tp-meta"><span class="mono">' + ("0" + (i + 1)).slice(-2) + " · " + esc(t.type) + "</span><h3>" + esc(t.name) + "</h3><p>" + esc(t.summary) + "</p></div></a>").join("") +
-    '<div class="tp tp-bench"><p class="sec-label mono">Workbench</p><h3>Six calculators,<br>built into this site.</h3><ul>' + bench.map((w, i) => '<li><a href="lab#' + esc(w.id) + '"><span class="mono">' + ("0" + (i + 1)).slice(-2) + "</span><b>" + esc(w.name) + "</b><i>" + esc(w.type) + "</i>" + ARROW + "</a></li>").join("") + "</ul></div>";
+  // Three tools shown large; the rest are listed on the closing card and on tools.html.
+  const FEATURED = ["Ledger", "Abacus", "Covenant"];
+  const feat = FEATURED.map(n => tools.find(t => t.name === n)).filter(Boolean);
+  const rest = tools.filter(t => feat.indexOf(t) < 0);
+  const total = tools.length + bench.length;
+  host.innerHTML = '<div class="tp tp-lead"><p class="sec-label mono">Tools</p><h2>I also build<br>the <em>software.</em></h2><p>' + tools.length + " live apps and " + bench.length + ' calculators. Free, in the browser, no sign-up.</p><p class="mono mute tp-hint">Three to start. Keep scrolling →</p></div>' +
+    feat.map((t, i) => '<a class="tp" href="' + esc(t.url) + '" target="_blank" rel="noopener"><div class="tp-shot"><div class="tp-bar"><i></i><i></i><i></i><span>' + esc(t.url.replace("https://", "")) + '</span></div><img src="assets/images/tools/' + esc(t.name.toLowerCase()) + '.jpg" alt="Screenshot of ' + esc(t.name) + '" width="1440" height="900" loading="lazy" decoding="async" data-fallback="self"></div><div class="tp-meta"><span class="mono">' + ("0" + (i + 1)).slice(-2) + " · " + esc(t.type) + "</span><h3>" + esc(t.name) + "</h3><p>" + esc(t.summary) + "</p></div></a>").join("") +
+    '<div class="tp tp-bench tp-all"><p class="sec-label mono">And ' + (total - feat.length) + ' more</p><h3>' + rest.length + ' more apps and ' + bench.length + ' calculators.</h3><ul>' +
+    rest.map(t => '<li><a href="' + esc(t.url) + '" target="_blank" rel="noopener"><span class="mono">App</span><b>' + esc(t.name) + "</b><i>" + esc(t.type) + "</i>" + ARROW + "</a></li>").join("") +
+    '<li><a href="lab"><span class="mono">Lab</span><b>Workbench</b><i>' + bench.length + " calculators</i>" + ARROW + "</a></li>" +
+    '</ul><a class="btn btn-solid tp-allbtn" href="tools">See all ' + total + " tools" + ARROW + "</a></div>";
 }
 function renderDeals() {
   const host = $("#h-deals"); if (!host) return;
@@ -204,7 +238,7 @@ function choreograph() {
   ScrollTrigger.create({ trigger: ".h-rec", start: "top 70%", end: "bottom 30%", onEnter: toRecord, onEnterBack: toRecord });
   function toRecord() { if (S) ST().quiet = false; setWorld("record"); goView(ST().views.record); focusRidge(-1); ST().canHover = true; gsap.to("#stage", { opacity: 1, duration: .8 }); }
   gsap.from(".rec-big > *", { yPercent: 110, duration: 1.2, ease: "power4.out", stagger: .08, scrollTrigger: { trigger: ".h-rec", start: "top 55%", once: true } });
-  $$(".rec-big .count").forEach(c => { const o = { v: 0 }; gsap.to(o, { v: +c.getAttribute("data-to"), duration: 1.6, ease: "power3.out", onUpdate: () => { c.textContent = Math.round(o.v); }, scrollTrigger: { trigger: ".h-rec", start: "top 55%", once: true } }); });
+  $$(".rec-big .count").forEach(c => { const o = { v: 0 }; gsap.to(o, { v: +c.getAttribute("data-to"), duration: 1.6, ease: "power3.out", onUpdate: () => { const to = c.getAttribute("data-to"), dp = (to.split(".")[1] || "").length; c.textContent = o.v.toFixed(dp); }, scrollTrigger: { trigger: ".h-rec", start: "top 55%", once: true } }); });
   // everything after: the landscape dims and drifts
   ScrollTrigger.create({ trigger: ".h-deals-sec", start: "top 75%", onEnter: toCalm, onEnterBack: toCalm, onLeaveBack: toRecord });
   function toCalm() { if (S) ST().quiet = true; setWorld("calm"); goView(ST().views.calm); focusRidge(-1); ST().canHover = false; if (ST().hoverOff) ST().hoverOff(); gsap.to("#stage", { opacity: .55, duration: 1 }); }
@@ -226,13 +260,7 @@ function introIn() {
 }
 function tactile() {
   if (!MOTION || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  // tool screenshots lean toward the pointer
-  $$(".tp-shot").forEach(shot => {
-    const rx = gsap.quickTo(shot, "rotationX", { duration: .6, ease: "power3" }), ry = gsap.quickTo(shot, "rotationY", { duration: .6, ease: "power3" });
-    gsap.set(shot, { transformPerspective: 1100 });
-    shot.parentNode.addEventListener("pointermove", e => { const r = shot.getBoundingClientRect(); ry(((e.clientX - r.left) / r.width - .5) * 14); rx(-((e.clientY - r.top) / r.height - .5) * 10); });
-    shot.parentNode.addEventListener("pointerleave", () => { rx(0); ry(0); });
-  });
+  // (the pointer tilt on tool screenshots was cut in the motion trim; hover now only lifts them)
 }
 
 /* ---------- boot ----------------------------------------------------------- */
@@ -251,13 +279,21 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitWord);
 let fitT; addEventListener("resize", () => { clearTimeout(fitT); fitT = setTimeout(fitWord, 120); });
 if (DM.introDone) introIn(); else addEventListener("dm:intro", introIn, { once: true });
 Promise.race([DM.ledgerReady, new Promise(r => setTimeout(r, 6000))]).then(() => {
+  const picked = chapters();
+  if (picked.length === list.length && picked.some((m, i) => m !== list[i])) {
+    list = picked; renderCalls(list);
+    if (MOTION && !root.classList.contains("static-home")) { gsap.set(".call-ch", { autoAlpha: 0 }); const a = activeCh; activeCh = -1; if (a > -1) showChapter(a); }
+  }
   fillCalls(); renderRecord();
   if (window.ScrollTrigger) ScrollTrigger.refresh();
   const calls = DM.calls().slice().sort((a, b) => a.call_date < b.call_date ? 1 : -1);   // newest nearest the camera
   if (!calls.length || DM.REDUCED) return;
-  import("./stage.js?v=121").then(mod => {
+  // phones asking to save data, or with very little memory, keep the flat page and skip the 650 KB 3D library
+  const nc = navigator.connection; if ((nc && nc.saveData) || (navigator.deviceMemory && navigator.deviceMemory <= 2)) return;
+  import("./stage.js?v=123").then(mod => {
     S = mod; S.buildStage(calls);
     if (!ST().ok) { S = null; return; }
+    if (ST().index) { const lg = $(".h-legend"); if (lg) lg.hidden = false; }
     if (activeCh > -1) aim(activeCh, 0); else setWorld("open", 0);
   }).catch(() => {});   // no 3D: the page is complete without it
 });

@@ -47,10 +47,11 @@ const siteData = {
     tagline: "Building institutional-grade equity research and valuation models, independently.",
     /* The Overview's opening lines: headline is shown one line per entry
        (the last line is set in white, the others in grey). */
-    headline: ["Equity research", "on Indian and US", "large caps."],
+    headline: ["I rate large caps", "in public, and", "keep the score."],
     /* The two lines under the name on the Overview: who you are, and what you want.
        Add the intake you are applying for (e.g. "summer 2027") when you know it. */
     status: "B.Com (Honours & Research), Amity University Kolkata, Class of 2029 · CFA Level I candidate · Student Equity Research Analyst, Vireo Capital Research",
+    statusShort: "B.Com, Amity Kolkata '29 · Vireo Capital Research · CFA Level I candidate",   // phones only
     seeking: "Looking for equity research and investment banking internships · Kolkata, India",
     bio: "B.Com (Honours & Research), Amity University Kolkata · CFA Program Level I candidate. I research, model and publish full equity reports on Indian and US large caps, each with its Excel model.",
     email: "m.debjit2007@gmail.com",
@@ -137,12 +138,8 @@ const siteData = {
       degree: "Senior Secondary (Class XII)",
       years: "Completed 2025",
       focus: "Commerce",
-      detail: "Completed senior secondary at St. James' School, Kolkata, where I also held leadership roles in the Interact Club, the school MUN, and the annual business event.",
-      bullets: [
-        "Director of the Interact Club (under Rotary International)",
-        "Head of Internal Affairs, JACO Model United Nations",
-        "Treasurer, JACO Corp business event"
-      ]
+      detail: "Senior secondary (Commerce) at St. James' School, Kolkata.",
+      bullets: []
     }
   ],
 
@@ -178,47 +175,6 @@ const siteData = {
         { src: "assets/images/magnafest-2.jpg", caption: "With the winning team, MAGNAFEST 3.0" },
         { src: "assets/images/magnafest-3.jpg", caption: "Trophy lineup at MAGNAFEST 3.0" }
       ],
-      featured: false
-    },
-    {
-      role: "Director",
-      organization: "Interact Club (under Rotary International), St. James' School",
-      years: "2024 – 2025",
-      summary: "Led charitable initiatives including the Festival of Lights; contributed to the club's \"Care of Especially Abled\" recognition.",
-      bullets: [
-        "Led the Festival of Lights charitable initiative end-to-end",
-        "Organised outreach visits and donation drives for differently-abled residents",
-        "Contributed to the club's \"Care of Especially Abled\" recognition"
-      ],
-      photos: [
-        { src: "assets/images/interact-club-1.jpg", caption: "Interact Club, St. James' School" }
-      ],
-      featured: false
-    },
-    {
-      role: "Head of Internal Affairs",
-      organization: "JACO Model United Nations, St. James' School",
-      years: "2024 – 2025",
-      summary: "Oversaw logistics, transportation and delegate coordination for a large-scale MUN conference.",
-      bullets: [
-        "Ran logistics, transportation and delegate coordination for the full conference",
-        "Managed scheduling and internal communications across committees"
-      ],
-      photos: [
-        { src: "assets/images/jaco-mun-1.jpg", caption: "JACO Model United Nations, St. James' School" }
-      ],
-      featured: false
-    },
-    {
-      role: "Treasurer",
-      organization: "JACO Corp, annual school business event",
-      years: "2023",
-      summary: "Managed all event finances end-to-end with full accuracy and transparency.",
-      bullets: [
-        "Owned the event budget end-to-end — collections, disbursements and reconciliation",
-        "Delivered a fully transparent post-event financial account"
-      ],
-      photos: [],
       featured: false
     }
   ],
