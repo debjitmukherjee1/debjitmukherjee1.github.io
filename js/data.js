@@ -721,7 +721,7 @@ const siteData = {
     {
       id: "axis-citi-india",
       series: 5,
-      published: "2026-12-24T03:30:00Z",
+      published: "2027-01-02T14:00:00Z",
       title: "Axis Bank / Citi India consumer",
       acquirer: "Axis Bank",
       target: "Citi India consumer business",
@@ -750,7 +750,7 @@ const siteData = {
     {
       id: "broadcom-vmware",
       series: 4,
-      published: "2026-12-23T14:00:00Z",
+      published: "2026-12-29T14:00:00Z",
       title: "Broadcom / VMware",
       acquirer: "Broadcom",
       target: "VMware",
@@ -779,7 +779,7 @@ const siteData = {
     {
       id: "union-pacific-norfolk-southern",
       series: 3,
-      published: "2026-12-22T14:00:00Z",
+      published: "2026-12-26T14:00:00Z",
       title: "Union Pacific / Norfolk Southern",
       acquirer: "Union Pacific",
       target: "Norfolk Southern (NYSE: NSC)",
