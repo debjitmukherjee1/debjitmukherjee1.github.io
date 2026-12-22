@@ -66,8 +66,8 @@ const siteData = {
     /* Stats shown under the bio — the numbers count up when the page loads.
        value must be a plain number; suffix is text glued after it ("+", "%", ""). */
     stats: [
-      { value: 23, suffix: "",  label: "Companies covered" },
-      { value: 12, suffix: "",  label: "US calls on the public record" },
+      { value: 24, suffix: "",  label: "Companies covered" },
+      { value: 13, suffix: "",  label: "US calls on the public record" },
       { value: 11, suffix: "",  label: "Indian notes (private until a year old)" },
       { value: 3,  suffix: "",  label: "Internships" }
     ]
@@ -83,7 +83,8 @@ const siteData = {
      leadership, experience, models, credentials, skills, contact.
      -------------------------------------------------------------------- */
   ticker: [
-    { label: "COVERAGE",   value: "23 COMPANIES",            direction: "up",   sectionId: "models",      page: "research.html" },
+    { label: "COVERAGE",   value: "24 COMPANIES",            direction: "up",   sectionId: "models",      page: "research.html" },
+    { label: "CAT",        value: "REDUCE · FV $494",        direction: "down", sectionId: "models",      page: "research.html" },
     { label: "XOM",        value: "REDUCE · FV $154",        direction: "down", sectionId: "models",      page: "research.html" },
     { label: "ITC",        value: "VALUATION NOTE · NOV 2026",          direction: "flat", sectionId: "models",      page: "research.html" },
     { label: "LLY",        value: "REDUCE · FV $854",        direction: "down", sectionId: "models",      page: "research.html" },
@@ -257,6 +258,23 @@ const siteData = {
      fileUrl2 / fileLabel2: optional second link (Excel model download).
      -------------------------------------------------------------------- */
   models: [
+    {
+      title: "Caterpillar (CAT) — Equity Research Report",
+      sector: "Industrials",
+      market: "US",
+      featured: true,
+      date: "Dec 2026",
+      thesis: "Down 45% from its June high, and on cash flow alone the price still needs margins of 28.9% by 2035. Its best year since 2021 was 20.7%.",
+      rating: "REDUCE",
+      targetPrice: "$494 (−15.0%)",
+      impliedValue: "",
+      detail: "Caterpillar's third quarter was strong: adjusted EPS of $7.20, up 45%, on sales of $20.7bn, and a backlog that nearly doubled to $78.1bn. I take its power target in full (more than three times 2024 sales by 2030, less $0.7bn in 2027 for the paused Monarch campus) and rate the shares as a cyclical. Cash flow gives $444, the sum of the parts $543 and P/E $547 (16.3x 2028E EPS of $36.48); weighted 50/25/25, $494, a −13.8% total return with the 1.1% dividend at the $581.44 close on 21 December. The gap to brokers is mostly the multiple they pay, not the earnings. The weak point is cash flow, which supplies 79% of the gap: without it I get $545, still a REDUCE, and a slightly richer multiple on top makes it a HOLD. Below about $503 a share the call becomes a HOLD. Bear case $324, bull case $590.",
+      fileUrl: "assets/files/caterpillar-research-report.pdf",
+      fileLabel: "Read the report (PDF)",
+      fileUrl2: "assets/files/caterpillar-financial-model.xlsx",
+      fileLabel2: "Download the model (Excel)",
+      thumbnail: ""
+    },
     {
       title: "ExxonMobil (XOM) — Equity Research Report",
       sector: "Energy",
