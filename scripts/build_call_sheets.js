@@ -92,7 +92,13 @@ console.log("sheets:", calls.map(c => c.tk).join(" "));
 /* ---------- share images ---------- */
 const PAGES = { research: "Research", deals: "Deals", tools: "Tools", lab: "Workbench", about: "Profile", method: "How I set a fair value" };
 let puppeteer; try { puppeteer = require("puppeteer-core"); } catch (e) { console.log("puppeteer-core not found: share images skipped"); process.exit(0); }
-const card = (big, sub, line, pill, ft = "Marked to market every weekday") => `<!DOCTYPE html><html><head><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@72,300..500&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"><style>
+/* fonts are inlined (fetched with curl) so the headless browser needs no network of its own */
+const FONTS = (() => { try {
+  const cp = require("child_process"), UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36";
+  let css = cp.execFileSync("curl", ["-s", "-A", UA, "https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@72,300..500&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=block"]).toString();
+  return css.replace(/url\((https:[^)]+)\)/g, (m, u) => "url(data:font/woff2;base64," + cp.execFileSync("curl", ["-s", u]).toString("base64") + ")");
+} catch (e) { return ""; } })();
+const card = (big, sub, line, pill, ft = "Marked to market every weekday") => `<!DOCTYPE html><html><head><style>${FONTS}</style><style>
 *{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:radial-gradient(120% 90% at 85% 0%,#17181b 0%,#050505 60%);color:#f3f3f1;font-family:Geist,sans-serif;padding:64px 72px;display:flex;flex-direction:column;justify-content:space-between}
 .top{display:flex;align-items:center;gap:16px}.mk{width:52px;height:52px;border-radius:14px;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);display:grid;place-items:center;font-weight:500;font-size:22px}
 .top b{font-weight:500;font-size:22px;display:block}.top small{color:#a8aab0;font-size:17px}
@@ -110,7 +116,7 @@ h1{font:400 ${big.length > 14 ? 92 : 150}px/0.95 Newsreader,serif;letter-spacing
   const exe = ["/opt/pw-browsers/chromium", "/usr/bin/chromium", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"].find(p => fs.existsSync(p));
   const b = await puppeteer.launch({ executablePath: exe, args: ["--no-sandbox", "--headless"] });
   const p = await b.newPage(); await p.setViewport({ width: 1200, height: 630 });
-  const shoot = async (html, out) => { await p.setContent(html, { waitUntil: "domcontentloaded" }); await p.evaluate(() => Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 8000))])); await new Promise(r => setTimeout(r, 300)); await p.screenshot({ path: path.join(ROOT, "assets/og", out) }); };
+  const shoot = async (html, out) => { await p.setContent(html, { waitUntil: "domcontentloaded" }); await p.evaluate(() => Promise.race([Promise.all(["400 100px Newsreader", "500 20px Geist", "400 20px \"Geist Mono\""].map(f => document.fonts.load(f))).then(() => document.fonts.ready), new Promise(r => setTimeout(r, 20000))])); const ok = await p.evaluate(() => document.fonts.check("400 100px Newsreader")); if (!ok) console.log("warning: fonts not loaded for", out); await new Promise(r => setTimeout(r, 300)); await p.screenshot({ path: path.join(ROOT, "assets/og", out) }); };
   for (const c of calls) await shoot(card(c.tk, c.name, (c.fv ? "Fair value " + c.fv : "") + (c.up ? "  ·  " + c.up + " at the call" : "") + "  ·  " + c.m.date, c.m.rating), c.tk + ".png");
   for (const [k, t] of Object.entries(PAGES)) {
     const h = fs.readFileSync(path.join(ROOT, k + ".html"), "utf8"), d = (h.match(/<meta name="description" content="([^"]*)"/) || [, ""])[1];
