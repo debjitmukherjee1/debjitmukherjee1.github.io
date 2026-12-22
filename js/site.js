@@ -354,6 +354,7 @@ if (window.top !== window.self) {
       (m.note ? '<a class="btn btn-solid" href="access?note=' + encodeURIComponent(m.tk || "") + '">Request the full note <span class="arr">↗</span></a>' : "") +
       (s.fileUrl ? '<a class="btn btn-solid" href="' + esc(s.fileUrl) + '" target="_blank" rel="noopener">' + esc(s.fileLabel || "Read the report") + ' <span class="arr">↗</span></a>' : "") +
       (s.fileUrl2 ? '<a class="btn" href="' + esc(s.fileUrl2) + '" download>' + esc(s.fileLabel2 || "Download the model") + " ↓</a>" : "") +
+      (m.market === "US" && m.rating && m.rating !== "NOTE" && m.tk ? '<a class="btn" href="calls/' + encodeURIComponent(m.tk) + '">One-page sheet</a>' : "") +
       (call ? '<a class="btn" href="https://debjitmukherjee.com/ledger/" target="_blank" rel="noopener">Track record ↗</a>' : "") + "</div>" +
       '<p class="note">' + esc("Student valuation work from public filings, published for learning and discussion. Nothing on this site is a recommendation to buy, sell or hold any security, or investment advice. I am not registered with SEBI as a research analyst or investment adviser, or with any other regulator. Notes on Indian listed companies carry no public rating or price target until their 12-month horizon has ended. Check each note for its holdings disclosure.") + " Prices are daily closes from Ledger.</p>";
     openSheet("Research · " + (m.tk || "Macro"), html, function () { if (call) bigChart(m.note ? Object.assign({}, call, { target: null }) : call, $("#bc")); });

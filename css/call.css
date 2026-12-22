@@ -1,0 +1,46 @@
+/* One-page call sheet (calls/*.html). Standalone: no motion, prints on one A4 page. */
+:root { --bg:#050505; --ink:#f3f3f1; --ink-2:#a8aab0; --line:rgba(255,255,255,.12); --line-2:rgba(255,255,255,.28); --pos:#3ddc97; --neg:#ff6a4a;
+  --serif:"Newsreader","Iowan Old Style","Times New Roman",serif; --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif; --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace; }
+* { box-sizing:border-box; margin:0; padding:0; }
+html { background:var(--bg); color:var(--ink); font:400 15px/1.6 var(--sans); -webkit-font-smoothing:antialiased; }
+a { color:inherit; }
+.cs { max-width:880px; margin:0 auto; padding:40px 28px 64px; }
+.cs-top { display:flex; justify-content:space-between; align-items:center; gap:16px; padding-bottom:22px; border-bottom:1px solid var(--line); }
+.cs-brand { display:flex; align-items:center; gap:12px; text-decoration:none; }
+.cs-mark { width:32px; height:32px; border-radius:9px; display:grid; place-items:center; font:500 14px/1 var(--sans); background:var(--bg); color:var(--ink); box-shadow:inset 0 0 0 1px var(--line-2); }
+.cs-brand b { display:block; font-weight:500; font-size:14px; } .cs-brand small { color:var(--ink-2); font-size:12px; }
+.cs-acts { display:flex; gap:8px; flex-wrap:wrap; }
+.btn { display:inline-flex; align-items:center; gap:6px; min-height:40px; padding:0 16px; border-radius:999px; border:1px solid var(--line-2); font:400 13px/1 var(--sans); text-decoration:none; background:none; color:var(--ink); cursor:pointer; }
+.btn-solid { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.mono { font-family:var(--mono); } .mute { color:var(--ink-2); }
+.cs-meta { margin-top:34px; font-size:11.5px; letter-spacing:.02em; }
+h1 { font:400 clamp(40px,6vw,64px)/1.02 var(--serif); letter-spacing:-.02em; margin-top:10px; }
+h1 span { color:var(--ink-2); }
+.cs-line { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; margin-top:18px; }
+.pill { display:inline-flex; align-items:center; height:26px; padding:0 11px; border-radius:999px; border:1px solid var(--line-2); font:500 11px/1 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); }
+.r-buy { background:var(--pos); border-color:var(--pos); color:#04130c; } .r-accumulate { color:var(--pos); border-color:var(--pos); }
+.r-reduce { color:var(--neg); border-color:var(--neg); }
+.cs-fv { font:400 22px/1.2 var(--serif); }
+.quote { font:400 clamp(20px,2.6vw,26px)/1.35 var(--serif); margin-top:30px; max-width:40ch; }
+.stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:30px; border-top:1px solid var(--line-2); border-bottom:1px solid var(--line); }
+.stats div { padding:14px 14px 14px 0; } .stats small { display:block; color:var(--ink-2); font-size:11.5px; } .stats b { font:400 24px/1.2 var(--serif); }
+.up { color:var(--pos); } .down { color:var(--neg); }
+#spark { margin-top:18px; height:120px; } #spark svg { width:100%; height:120px; display:block; }
+.body { margin-top:28px; color:var(--ink-2); max-width:68ch; } .body p + p { margin-top:12px; }
+.hist { margin-top:26px; } .hist h2 { font:400 11.5px/1.4 var(--mono); color:var(--ink-2); margin-bottom:8px; }
+.hist li { list-style:none; display:flex; gap:14px; padding:8px 0; border-top:1px solid var(--line); font-size:13.5px; } .hist li span:first-child { font-family:var(--mono); color:var(--ink-2); min-width:96px; }
+.links { display:flex; flex-wrap:wrap; gap:8px; margin-top:30px; }
+.foot { margin-top:40px; padding-top:18px; border-top:1px solid var(--line); color:var(--ink-2); font-size:11.5px; }
+.foot p + p { margin-top:8px; }
+@media (max-width:640px) { .stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .cs { padding:24px 20px 48px; } .cs-top { flex-wrap:wrap; } .cs-acts .btn { min-height:44px; } }
+@media print {
+  @page { size:A4; margin:14mm; }
+  :root { --bg:#fff; --ink:#111; --ink-2:#555; --line:#ddd; --line-2:#999; --pos:#0a7d4f; --neg:#c0392b; }
+  html { font-size:11.5px; } .cs { padding:0; max-width:none; } .no-print { display:none !important; }
+  h1 { font-size:34px; } .quote { font-size:17px; margin-top:16px; } .stats { margin-top:16px; } .stats b { font-size:17px; }
+  #spark, #spark svg { height:80px; } .body { margin-top:14px; } .r-buy { color:#fff; }
+  .print-url { display:block !important; }
+}
+.print-url { display:none; }
+.cap { font-size:11px; margin-top:6px; } .now { font-size:12px; margin-top:12px; }
+#spark { height:auto; } #spark svg { color:var(--ink); }

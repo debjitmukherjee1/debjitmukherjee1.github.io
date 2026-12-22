@@ -815,3 +815,9 @@ a { text-underline-offset: .18em; }
 .ai-split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; border-top: 1px solid var(--line-2); padding-top: 18px; }
 .ai-split ul { margin-top: 10px; display: grid; gap: 10px; color: var(--ink-2); font-size: 14px; }
 @media (max-width: 700px) { .ai-split { grid-template-columns: 1fr; } }
+
+/* bigger tap areas on phones for small text links (the look stays the same) */
+@media (pointer: coarse) {
+  .h-links a, .foot a { position: relative; }
+  .h-links a::after, .foot a::after { content: ""; position: absolute; inset: -12px -8px; }
+}
