@@ -1,5 +1,5 @@
 {
-  "updated_at": "19 Dec 2026 01:14 UTC",
+  "updated_at": "22 Dec 2026 02:47 UTC",
   "deals": {
     "sun-pharma-organon": {
       "ticker": "OGN",
@@ -11,9 +11,22 @@
       "gross_spread": 0.005739,
       "days_to_close": 47,
       "annualised": 0.045443,
-      "break_price": 7.3926,
-      "implied_prob": 0.999548
+      "break_price": 7.4411,
+      "implied_prob": 0.99958
+    },
+    "union-pacific-norfolk-southern": {
+      "ticker": "NSC",
+      "price": 321.37,
+      "as_of": "2026-12-21",
+      "offer": 371.47,
+      "dividends_expected": -0.21,
+      "expected_close": "2027-09-30",
+      "gross_spread": 0.155242,
+      "days_to_close": 283,
+      "annualised": 0.204571,
+      "break_price": 316.5479,
+      "implied_prob": 0.284104
     }
   },
-  "risk_free": 0.0429
+  "risk_free": 0.04303
 }

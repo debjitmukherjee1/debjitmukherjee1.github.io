@@ -11,6 +11,20 @@
       "unaffected_date": "2026-04-09",
       "benchmark_at_unaffected": 6824.66,
       "source": "Organon DEFM14A (17-Jun-2026); expected close is the desk's assumption: the first outside date, 26-Jan-2027 (extendable to 26-Apr-2027)"
+    },
+    "union-pacific-norfolk-southern": {
+      "ticker": "NSC",
+      "acquirer_ticker": "UNP",
+      "cash": 88.82,
+      "exchange_ratio": 1.0,
+      "dividend_per_quarter": 1.35,
+      "acquirer_dividend_per_quarter": 1.42,
+      "break_fee_per_share": 11.1161,
+      "expected_close": "2027-09-30",
+      "unaffected_price": 260.32,
+      "unaffected_date": "2025-07-16",
+      "benchmark_at_unaffected": 6263.7,
+      "source": "UNP/NSC joint proxy DEFM14A (Oct 2025): 1 UNP share + $88.82 cash per NSC share; $2.5bn reverse fee if the STB blocks ($11.12 per NSC share). Expected close is the desk's assumption (earliest plausible, after final briefs 28-May-2027)."
     }
   },
   "rate_symbol": "^IRX",

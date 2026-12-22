@@ -46,17 +46,24 @@ def main():
         try:
             px, as_of = last_close(d["ticker"])
             close = date.fromisoformat(d["expected_close"])
-            divs = d.get("dividend_per_quarter", 0) * max(1, quarters_between(as_of, close)) if close > as_of else 0
-            gross = (d["offer"] + divs - px) / px
+            q = max(1, quarters_between(as_of, close)) if close > as_of else 0
+            if d.get("acquirer_ticker"):  # stock component: offer = cash + ratio x acquirer close; the short leg pays the acquirer's dividends
+                acq, _ = last_close(d["acquirer_ticker"])
+                offer = round(d.get("cash", 0) + d["exchange_ratio"] * acq, 4)
+                divs = (d.get("dividend_per_quarter", 0) - d["exchange_ratio"] * d.get("acquirer_dividend_per_quarter", 0)) * q
+            else:
+                offer = d["offer"]
+                divs = d.get("dividend_per_quarter", 0) * q
+            gross = (offer + divs - px) / px
             days = max(1, (close - as_of).days)
             ann = (1 + gross) ** (365 / days) - 1
             ratio = bench / d["benchmark_at_unaffected"] if bench else 1.0
-            brk = d["unaffected_price"] * ratio
+            brk = d["unaffected_price"] * ratio + d.get("break_fee_per_share", 0)  # a reverse fee paid to target holders if the deal is blocked
             # risk-neutral: today's price carried at the T-bill rate to the close sits between the break price and the offer
-            prob = (px * (1 + rf * days / 365) - brk) / (d["offer"] + divs - brk)
+            prob = (px * (1 + rf * days / 365) - brk) / (offer + divs - brk)
             if not all(math.isfinite(v) for v in (px, gross, ann, brk, prob)):
                 raise ValueError("non-finite result from bad price/benchmark data")
-            out["deals"][key] = {"ticker": d["ticker"], "price": px, "as_of": as_of.isoformat(), "offer": d["offer"], "dividends_expected": round(divs, 4),
+            out["deals"][key] = {"ticker": d["ticker"], "price": px, "as_of": as_of.isoformat(), "offer": offer, "dividends_expected": round(divs, 4),
                                  "expected_close": d["expected_close"], "gross_spread": round(gross, 6), "days_to_close": days, "annualised": round(ann, 6),
                                  "break_price": round(brk, 4), "implied_prob": round(max(0.0, min(1.0, prob)), 6)}
         except Exception as e:

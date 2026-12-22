@@ -114,6 +114,8 @@ if (window.top !== window.self) {
     return LED;
   }).catch(function () { LED = null; return null; }) : Promise.resolve(null);
   var TRACK = null;
+  // A deal shows once its LinkedIn post has gone out: published is an ISO date or date-time (UTC); a future value keeps it hidden until then.
+  function isOut(d) { var t = d && d.published ? Date.parse(d.published) : NaN; return isFinite(t) && t <= Date.now(); }
   var trackReady = window.fetch && (D.deals || []).length ? getJSON(["data/deal-tracker.json"]).then(function (j) { TRACK = j; return j; }).catch(function () { return null; }) : Promise.resolve(null);
 
   /* ---------- charts (SVG, pixel-space, themeable) ---------------------- */
@@ -393,7 +395,7 @@ if (window.top !== window.self) {
     palItems = [];
     NAV.forEach(function (n) { palItems.push({ g: "Pages", k: "GO", t: n[1], h: "Page", run: function () { location.href = n[0]; } }); });
     MODELS.forEach(function (m) { palItems.push({ g: "Research", k: m.tk || "MACRO", t: m.name + (m.note ? " — valuation note" : m.rating ? " — " + m.rating + (m.fv ? " · FV " + m.fv : "") : ""), h: m.sector, q: m.src.thesis, run: function () { openResearch(m); } }); });
-    (D.deals || []).filter(function (d) { return d.published; }).forEach(function (d) { palItems.push({ g: "Deals", k: "DEAL #" + d.series, t: d.title, h: d.status, run: function () { openDeal(d); } }); });
+    (D.deals || []).filter(isOut).forEach(function (d) { palItems.push({ g: "Deals", k: "DEAL #" + d.series, t: d.title, h: d.status, run: function () { openDeal(d); } }); });
     (D.workbench || []).forEach(function (w) { palItems.push({ g: "Workbench", k: "CALC", t: w.name + " — " + w.type, h: "Open", run: function () { location.href = "lab#" + w.id; if (PAGE === "lab") location.reload(); } }); });
     (D.tools || []).filter(function (t) { return t.url; }).forEach(function (t) { palItems.push({ g: "Live tools", k: "APP", t: t.name + " — " + t.type, h: "Launch ↗", run: function () { window.open(t.url, "_blank", "noopener"); } }); });
     palItems.push({ g: "Actions", k: "ACCESS", t: "Request the private Indian notes", h: "Recruiters", run: function () { location.href = "access"; } });
@@ -520,7 +522,7 @@ if (window.top !== window.self) {
   }
   function renderDeals() {
     var host = $("#deals-grid"); if (!host) return;
-    var list = (D.deals || []).filter(function (d) { return d.published; }).sort(function (a, b) { return b.series - a.series; });
+    var list = (D.deals || []).filter(isOut).sort(function (a, b) { return b.series - a.series; });
     host.innerHTML = list.map(dealCard).join("");
     host.addEventListener("click", function (e) { var c = e.target.closest("[data-deal]"); if (!c) return; openDeal(list.filter(function (d) { return d.id === c.getAttribute("data-deal"); })[0]); });
     var cnt = $("#deals-count"); if (cnt) cnt.textContent = list.length + " breakdowns · " + list.filter(function (d) { return d.status === "Pending"; }).length + " live";
@@ -726,7 +728,7 @@ if (window.top !== window.self) {
     open: ["#6a6e78", "#050505"], BUY: ["#19e68c", "#050907"], ACCUMULATE: ["#1fd8c4", "#05090a"], HOLD: ["#8f7dff", "#07060d"],
     REDUCE: ["#ff5a36", "#0b0605"], record: ["#7c808a", "#050505"], calm: ["#3c3e44", "#050505"]
   };
-  window.DM = { D: D, MODELS: MODELS, RATED: RATED, COVERED: COVERED, WORLDS: WORLDS, asOf: asOf, review: review, models: MODELS, HAS_GSAP: HAS_GSAP, REDUCED: REDUCED, introDone: false,
+  window.DM = { D: D, isOut: isOut, MODELS: MODELS, RATED: RATED, COVERED: COVERED, WORLDS: WORLDS, asOf: asOf, review: review, models: MODELS, HAS_GSAP: HAS_GSAP, REDUCED: REDUCED, introDone: false,
     ledgerReady: ledgerReady, trackReady: trackReady, calls: function () { return CALLS; }, led: function () { return LED; }, lenis: function () { return lenis; },
     openResearch: openResearch, openDeal: openDeal, openGeneric: openGeneric, reveal: function (scope) { reveal(scope); }, liveLine: liveLine, pct: pct, cls: cls, esc: esc, fmtDate: fmtDate, pill: pill };
   buildChrome();

@@ -71,7 +71,7 @@ function renderIntro() {
     '<a class="btn btn-ghost" href="' + esc(hero.resumeUrl) + '" target="_blank" rel="noopener">Download CV</a>' +
     '<span class="h-links"><a class="h-cv-link" href="' + esc(hero.resumeUrl) + '" target="_blank" rel="noopener">CV</a><a href="mailto:' + esc(hero.email) + '">Email</a><a href="' + esc(hero.linkedinUrl) + '" target="_blank" rel="noopener">LinkedIn</a></span>';
   // proof before prose: the counts come from data.js, so they stay true as coverage grows
-  const proof = [[DM.COVERED.length, "companies covered"], [DM.RATED.filter(m => m.tk).length, "rated US calls"], [(D.deals || []).length, "M&A breakdowns"], [(D.tools || []).length + (D.workbench || []).length, "tools and calculators"]].filter(p => p[0]);
+  const proof = [[DM.COVERED.length, "companies covered"], [DM.RATED.filter(m => m.tk).length, "rated US calls"], [(D.deals || []).filter(DM.isOut).length, "M&A breakdowns"], [(D.tools || []).length + (D.workbench || []).length, "tools and calculators"]].filter(p => p[0]);
   $("#h-status").innerHTML = '<p class="h-legend" hidden><i aria-hidden="true"></i>Each ridge is one of my US calls. The gold sheet is the S&amp;P 500 over the same days: a crest above it beat the market.</p><p class="h-proof">' + proof.map(p => "<span><b>" + esc(String(p[0])) + "</b> " + esc(p[1]) + "</span>").join("") + '</p><p class="h-who">' + esc(hero.status || "") + '</p>' + (hero.statusShort ? '<p class="h-who-s">' + esc(hero.statusShort) + "</p>" : "") + '<p class="h-seek">' + esc(hero.seeking || "Open to opportunities") + "</p>";
   fitWord();
 }
@@ -152,7 +152,7 @@ function renderTools() {
 }
 function renderDeals() {
   const host = $("#h-deals"); if (!host) return;
-  const list = (D.deals || []).filter(d => d.published).sort((a, b) => b.series - a.series);
+  const list = (D.deals || []).filter(DM.isOut).sort((a, b) => b.series - a.series);
   host.innerHTML = list.map(d => '<button class="deal-x" type="button" data-deal-open="' + esc(d.id) + '"><span class="mono dx-top"><span>Deal Decoded #' + d.series + " · " + esc(d.sector) + '</span><span class="pill ' + (d.status === "Pending" ? "live r-accumulate" : "r-hold") + '">' + esc(d.status) + "</span></span>" +
     '<h3>' + esc(d.acquirer) + '<em>×</em>' + esc(d.target.replace(/\s*\(.*\)/, "")) + "</h3>" +
     '<p class="dx-hook">' + esc(d.hook) + "</p>" +

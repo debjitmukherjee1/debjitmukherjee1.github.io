@@ -708,8 +708,9 @@ const siteData = {
 
   /* --------------------------------------------------------------------
      DEALS — the "Deal Decoded" M&A series, rendered on deals.html.
-     - published: ISO date the LinkedIn post went out; null keeps the deal
-       off the site (draft). Set it on the day of posting.
+     - published: ISO date (or UTC date-time) of the LinkedIn post; null keeps
+       the deal off the site (draft). A future value is hidden until that moment,
+       so a deal can be added when its post is scheduled.
      - status: "Closed" | "Pending" | "Terminated".
      - live: only for pending deals; the daily tracker (data/deal-tracker.json,
        refreshed by .github/workflows/deal-tracker.yml) adds price and spread.
@@ -717,6 +718,94 @@ const siteData = {
        on the desk), with the as-of date in asOf.
      -------------------------------------------------------------------- */
   deals: [
+    {
+      id: "axis-citi-india",
+      series: 5,
+      published: "2026-12-24T03:30:00Z",
+      title: "Axis Bank / Citi India consumer",
+      acquirer: "Axis Bank",
+      target: "Citi India consumer business",
+      market: "India",
+      sector: "Banking",
+      status: "Closed",
+      announced: "2022-03-30",
+      closeLabel: "Closed 1 Mar 2023 · integrated Jul 2024",
+      size: "₹11,603 cr · all cash",
+      hook: "Axis paid 3.5x the capital Citi's India consumer business needs. When Citi sold the same kind of business in Australia and South-East Asia, buyers paid about 1.25x.",
+      verdict: "A full price that Axis can earn back, but only through the cost savings. The business alone is worth about ₹10,657 cr; Citi took about half of the synergy value, Axis keeps an NPV of ~₹884 cr and needs ~71% of the expected savings to break even.",
+      keyNumbers: [
+        { label: "Price / capital required", value: "3.5x" },
+        { label: "P/E on recurring PAT", value: "14.1x" },
+        { label: "vs Citi's other exits", value: "2.8x" },
+        { label: "Synergy value paid to Citi", value: "52%" },
+        { label: "NPV to Axis", value: "₹884 cr" },
+        { label: "Axis vs Nifty Bank (price)", value: "+12 pts" }
+      ],
+      asOf: "2026-12-21",
+      fileUrl: "assets/files/deal-axis-citi-india.pdf",
+      fileLabel: "Read the note + model (PDF) ↗",
+      fileUrl2: "assets/files/deal-axis-citi-india-model.xlsx",
+      fileLabel2: "Download model (.xlsx)"
+    },
+    {
+      id: "broadcom-vmware",
+      series: 4,
+      published: "2026-12-23T14:00:00Z",
+      title: "Broadcom / VMware",
+      acquirer: "Broadcom",
+      target: "VMware",
+      market: "US",
+      sector: "Software",
+      status: "Closed",
+      announced: "2022-05-26",
+      closeLabel: "Closed 22 Nov 2023",
+      size: "US$69bn EV · cash + stock · $142.50 or 0.2520 AVGO a share",
+      hook: "Broadcom said VMware would deliver about $8.5bn of EBITDA within three years. By my estimate it earned about $19.6bn of operating income in FY2026.",
+      verdict: "Rich on the day, cheap in hindsight. The $19.4bn premium was 47% of the promised synergy value and Broadcom's holders kept ~41%; the uplift delivered is ~3.8x the promise, about a 20% after-tax return on the $84.4bn net price (estimates).",
+      keyNumbers: [
+        { label: "Premium to unaffected", value: "+46%" },
+        { label: "EV / NTM EBITDA", value: "15.2x" },
+        { label: "Synergy value kept by AVGO", value: "41%" },
+        { label: "Uplift delivered vs promised", value: "3.8x" },
+        { label: "After-tax return, FY2026 (est.)", value: "20%" },
+        { label: "AVGO vs chip index (price)", value: "+385 pts" }
+      ],
+      asOf: "2026-12-21",
+      fileUrl: "assets/files/deal-broadcom-vmware.pdf",
+      fileLabel: "Read the note + model (PDF) ↗",
+      fileUrl2: "assets/files/deal-broadcom-vmware-model.xlsx",
+      fileLabel2: "Download model (.xlsx)"
+    },
+    {
+      id: "union-pacific-norfolk-southern",
+      series: 3,
+      published: "2026-12-22T14:00:00Z",
+      title: "Union Pacific / Norfolk Southern",
+      acquirer: "Union Pacific",
+      target: "Norfolk Southern (NYSE: NSC)",
+      market: "US",
+      sector: "Railroads",
+      status: "Pending",
+      announced: "2025-07-29",
+      closeLabel: "STB decision expected H2 2027",
+      size: "US$85bn EV · cash + stock · 1 UNP share + $88.82",
+      hook: "Norfolk Southern's holders gain about $14.6bn from this deal. Union Pacific's holders gain about $3.0bn.",
+      verdict: "A full price for an asset that can't be built, only bought. UNP keeps about 17% of the synergy value and needs ~79% of the $2.0bn net synergies to break even; NSC holders keep most of the value and UNP holders carry the regulatory risk.",
+      keyNumbers: [
+        { label: "Premium to unaffected", value: "+23%" },
+        { label: "EV / LTM EBITDA", value: "15.0x" },
+        { label: "Synergy value kept by UNP", value: "17%" },
+        { label: "NPV to UNP", value: "+$3.0bn" },
+        { label: "Break-even delivery", value: "79%" },
+        { label: "Arb spread, annualised", value: "20%" }
+      ],
+      asOf: "2026-12-21",
+      live: { ticker: "NSC" },
+      fileUrl: "assets/files/deal-union-pacific-norfolk-southern.pdf",
+      fileLabel: "Read the note + model (PDF) ↗",
+      fileUrl2: "assets/files/deal-union-pacific-norfolk-southern-model.xlsx",
+      fileLabel2: "Download model (.xlsx)"
+    },
     {
       id: "sun-pharma-organon",
       series: 2,
