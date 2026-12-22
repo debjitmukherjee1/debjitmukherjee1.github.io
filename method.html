@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script src="js/vendor/purify.min.js?v=3.5.0"></script>
+  <script src="js/security.js?v=2"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-019N8X8CC8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted' });
+    gtag('js', new Date());
+    gtag('config', 'G-019N8X8CC8', { allow_google_signals: false, allow_ad_personalization_signals: false });
+  </script>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-m+ucgifc2hou1qlQ9xlwTlSybKj0jxJE8l6dHPCrrC8=' 'sha256-0Mgv9NAijUdaTv458iOmRxv/qZX3HtVnoeKrpNtMMo0=' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://docs.google.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' https://docs.google.com; require-trusted-types-for 'script'; trusted-types default dompurify; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Page text comes from js/data.js, rendered by js/site.js. Design: css/site.css. -->
+  <title>How I set a fair value — Debjit Mukherjee</title>
+  <meta name="description" content="How Debjit Mukherjee sets a fair value: the cost-of-equity hurdle, the valuation methods for each kind of business, the stated blend, the rating bands, a worked JPMorgan example, and how AI fits into the work.">
+  <link rel="canonical" href="https://debjitmukherjee.com/method">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="How I set a fair value — Debjit Mukherjee">
+  <meta property="og:description" content="How Debjit Mukherjee sets a fair value: the cost-of-equity hurdle, the valuation methods for each kind of business, the stated blend, the rating bands, a worked JPMorgan example, and how AI fits into the work.">
+  <meta property="og:url" content="https://debjitmukherjee.com/method">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:image" content="https://debjitmukherjee.com/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Debjit Mukherjee: equity research on Indian and US large caps">
+  <meta name="twitter:image" content="https://debjitmukherjee.com/assets/og.png">
+  <meta name="theme-color" content="#050505">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,72,300..500;1,72,300..500&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css?v=131">
+  <script>
+    (function (d) {
+      d.classList.remove("no-js");
+      try {
+        if (sessionStorage.getItem("seen") || matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("loaded");
+      } catch (e) { d.classList.add("loaded"); }
+      setTimeout(function () { if (!window.gsap) d.classList.add("loaded"); }, 2500);
+    })(document.documentElement);
+  </script>
+</head>
+
+
+
+  <main id="main">
+
+    <header class="page-head">
+      <div class="wrap page-head-row">
+        <div><p class="sec-label mono">Debjit Mukherjee · Method</p><h1 class="display say-title">How I set a fair value</h1></div>
+        <p class="lede">Every rating on this site comes from the same steps: a hurdle the stock has to clear, several valuation methods, a blend I state up front, and a band. Here is each step, then one call worked through from start to finish.</p>
+      </div>
+    </header>
+
+    <section class="sec" id="hurdle" aria-labelledby="hurdle-title">
+      <div class="wrap">
+        <div class="sec-head"><div>
+          <p class="sec-label mono">01 · The hurdle</p>
+          <h2 class="sec-title" id="hurdle-title">Start with what the stock <em>has to earn.</em></h2>
+        </div></div>
+        <div class="man-grid">
+          <p class="manifesto">A fair value means nothing until you know the return it has to beat. <em>Mine is the cost of equity.</em></p>
+          <ol class="steps" data-r>
+            <li><div><b>The bond</b><span>The local 10-year government yield: the US Treasury for US names, the Indian government bond for Indian ones.</span></div></li>
+            <li><div><b>The risk premium</b><span>An equity risk premium from a named source. Where Kroll's and Damodaran's figures give different ratings, the note prints both.</span></div></li>
+            <li><div><b>Beta</b><span>Market beta by default. When a bottom-up beta tells a different story, as it did for Exxon (1.0 against 0.60), the note shows the call on each.</span></div></li>
+            <li><div><b>Cost of equity</b><span>Bond yield plus beta times the premium. For JPMorgan in August 2026 that came to 10.09% on a 4.70% Treasury.</span></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="methods" aria-labelledby="methods-title">
+      <div class="wrap">
+        <div class="sec-head"><div>
+          <p class="sec-label mono">02 · The methods</p>
+          <h2 class="sec-title" id="methods-title">The method fits <em>the business.</em></h2>
+        </div></div>
+        <div class="mth-grid" data-r>
+          <div class="mth"><p class="mono mute">Most companies</p><h3>Discounted cash flow</h3><p>Free cash flow to the firm, discounted at the WACC, with a terminal growth rate. Heavy spenders are charged for their capex before anything is discounted. Example: Eli Lilly, 8.68% WACC and 3% terminal growth.</p></div>
+          <div class="mth"><p class="mono mute">Banks</p><h3>Excess return on book</h3><p>Value is tangible book plus the returns earned above the cost of equity. Cash flow means little for a bank, so this replaces the DCF. Example: JPMorgan.</p></div>
+          <div class="mth"><p class="mono mute">Steady dividend payers</p><h3>Dividend discount model</h3><p>For income names whose payout is the business case. Example: Coca-Cola, where the model's 5% perpetual dividend growth is flagged as the risk.</p></div>
+          <div class="mth"><p class="mono mute">Several businesses in one</p><h3>Sum of the parts</h3><p>Each segment valued on its own terms, then added up. Examples: Microsoft, Amazon and Alphabet, where the cloud arm and the rest earn very different multiples.</p></div>
+          <div class="mth"><p class="mono mute">No earnings anchor</p><h3>Weighted scenarios</h3><p>When a multiple says nothing (Tesla traded at about 290 times earnings), I value the core business and put probabilities on a bear, base and bull case.</p></div>
+          <div class="mth"><p class="mono mute">Every name</p><h3>Multiples against peers</h3><p>Forward P/E and EV/EBITDA against a named peer set, or against the company's own history when the peers don't fit.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="blend" aria-labelledby="blend-title">
+      <div class="wrap">
+        <div class="sec-head"><div>
+          <p class="sec-label mono">03 · The blend</p>
+          <h2 class="sec-title" id="blend-title">Weights stated, <em>gaps explained.</em></h2>
+        </div></div>
+        <div class="man-grid">
+          <p class="manifesto">No single method decides a call. <em>Each note says which methods count, and by how much.</em></p>
+          <div data-r>
+            <table class="mtab">
+              <thead><tr><th>Note</th><th>Methods</th><th class="r">Weights</th></tr></thead>
+              <tbody>
+                <tr><td>Exxon Mobil</td><td>DCF · EV/EBITDA · P/E</td><td class="r">50 / 25 / 25</td></tr>
+                <tr><td>Eli Lilly</td><td>DCF · P/E exit · EV/EBITDA exit</td><td class="r">50 / 30 / 20</td></tr>
+                <tr><td>Microsoft</td><td>Sum of the parts · P/E · DCF</td><td class="r">40 / 30 / 30</td></tr>
+                <tr><td>Costco</td><td>P/E · EV/EBITDA · DCF</td><td class="r">67 / 33 / 0</td></tr>
+                <tr><td>Vireo house view</td><td>Intrinsic · EV/EBITDA · P/E</td><td class="r">60 / 20 / 20</td></tr>
+              </tbody>
+            </table>
+            <p class="band-note">A method that only reaches the price on an input nobody would defend is reported, not hidden. Costco's DCF gave $501 and matched the price only at a 6.49% WACC, so it carries no weight, and the note says why.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="bands" aria-labelledby="bands-title">
+      <div class="wrap">
+        <div class="sec-head"><div>
+          <p class="sec-label mono">04 · The rating</p>
+          <h2 class="sec-title" id="bands-title">Fair value becomes <em>a return.</em></h2>
+        </div></div>
+        <p class="formula" data-r><span>Expected total return</span> = (fair value + next 12 months' dividends) ÷ today's price − 1</p>
+        <div class="band" data-r>
+          <div><span class="pill r-buy">Buy</span><div><b>Above the cost of equity</b><p>Expected total return clears what the stock has to earn for its risk.</p></div></div>
+          <div><span class="pill r-accumulate">Accumulate</span><div><b>Above the bond + 2 points</b><p>Beats the local 10-year government yield by two points, but not the full cost of equity.</p></div></div>
+          <div><span class="pill r-hold">Hold</span><div><b>Positive, below the hurdle</b><p>A return above zero that still doesn't pay enough over the bond.</p></div></div>
+          <div><span class="pill r-reduce">Reduce</span><div><b>Below zero</b><p>Fair value plus the dividend sits under today's price.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="worked" aria-labelledby="worked-title">
+      <div class="wrap">
+        <div class="sec-head"><div>
+          <p class="sec-label mono">05 · Worked example</p>
+          <h2 class="sec-title" id="worked-title">JPMorgan, <em>August 2026.</em></h2>
+        </div></div>
+        <div class="man-grid">
+          <div data-r>
+            <table class="mtab">
+              <thead><tr><th>Method</th><th class="r">Value</th><th class="r">Weight</th></tr></thead>
+              <tbody>
+                <tr><td>Five-year excess return on tangible book</td><td class="r">$325</td><td class="r">50%</td></tr>
+                <tr><td>Justified P/TBV, 2.59x on a 19% ROTCE</td><td class="r">$309</td><td class="r">30%</td></tr>
+                <tr><td>13.5x FY27E EPS of $25.01</td><td class="r">$338</td><td class="r">20%</td></tr>
+                <tr class="tot"><td>Blended fair value</td><td class="r">$323</td><td></td></tr>
+                <tr><td>Plus forward dividend</td><td class="r">$6.60</td><td></td></tr>
+                <tr><td>Price at the call</td><td class="r">$362.84</td><td></td></tr>
+                <tr class="tot"><td>Expected total return</td><td class="r">−9.2%</td><td class="r"><span class="pill r-reduce">Reduce</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div data-r>
+            <p class="mono mute say" style="margin-bottom:12px">One input moves this call: the equity risk premium</p>
+            <div class="seg" role="group" aria-label="Equity risk premium" id="erp-seg">
+              <button type="button" data-erp="0" aria-pressed="true">Base case</button><button type="button" data-erp="1" aria-pressed="false">Kroll 5.0%</button><button type="button" data-erp="2" aria-pressed="false">Damodaran 4.23%</button>
+            </div>
+            <p class="erp-out" aria-live="polite"><b id="erp-fv">$323</b><span id="erp-tr">−9.2% expected total return</span><span class="pill r-reduce" id="erp-pill">Reduce</span></p>
+            <p class="band-note">The note gives all three and leans on the base case. It calls this a question of whether a 22% return on tangible equity is a peak or a plateau. <a href="research#JPM" class="ulink">Read the note</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="after" aria-labelledby="after-title">
+      <div class="wrap">
+        <div class="sec-head"><div>
+          <p class="sec-label mono">06 · After the call</p>
+          <h2 class="sec-title" id="after-title">The record <em>keeps the losers.</em></h2>
+        </div></div>
+        <ol class="steps steps-wide" data-r>
+          <li><div><b>Fixed on the day</b><span>A rating and its fair value are fixed when the note is published.</span></div></li>
+          <li><div><b>Marked every weekday</b><span>Prices update each weekday. If the move would put my fair value in a different band, the call is flagged "Price moved" with the return it implies now.</span></div></li>
+          <li><div><b>Changed only in public</b><span>A rating changes only through a published follow-up note. The original call stays on the record either way.</span></div></li>
+        </ol>
+      </div>
+    </section>
+
+  </main>
+
+  <noscript><p style="padding:120px 24px;font-family:sans-serif">This page reads best with JavaScript on. The reports are also on <a href="https://www.linkedin.com/in/debjit-mukherjee101/">LinkedIn</a>.</p></noscript>
+
+  <!-- Motion libraries (free; served from this site), then content, then behaviour. -->
+  <script src="js/vendor/gsap.min.js"></script>
+  <script src="js/vendor/ScrollTrigger.min.js"></script>
+  <script src="js/vendor/lenis.min.js"></script>
+  <script src="js/data.js?v=131"></script>
+  <script src="js/site.js?v=131"></script>
+  <script src="js/method.js?v=131"></script>
+</body>
+</html>

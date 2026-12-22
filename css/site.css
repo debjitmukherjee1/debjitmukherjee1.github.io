@@ -791,3 +791,27 @@ a { text-underline-offset: .18em; }
 /* inner-page titles that say something: calmer size, two to three lines */
 .page-head .display.say-title { font-size: clamp(40px, 5.6vw, 96px); line-height: 1.02; max-width: 16ch; text-wrap: balance; }
 @media (max-width: 700px) { .page-head .display.say-title { font-size: clamp(34px, 9.5vw, 48px); } }
+
+/* ---------- method page (How I set a fair value) ---------- */
+.mth-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line-2); }
+.mth { padding: 26px 26px 30px 0; border-bottom: 1px solid var(--line); }
+.mth h3 { font: 400 24px/1.2 var(--serif); margin: 8px 0 10px; }
+.mth p:last-child { color: var(--ink-2); font-size: 14px; }
+.mth .mono { font-size: 11px; }
+@media (max-width: 900px) { .mth-grid { grid-template-columns: 1fr; } .mth { padding-right: 0; } }
+.mtab { width: 100%; border-collapse: collapse; font-size: 14px; }
+.mtab th { font: 400 11px/1.4 var(--mono); color: var(--ink-3, var(--ink-2)); text-align: left; padding: 0 10px 10px 0; border-bottom: 1px solid var(--line-2); }
+.mtab td { padding: 12px 10px 12px 0; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+.mtab td:first-child { color: var(--ink); }
+.mtab .r { text-align: right; font-family: var(--mono); white-space: nowrap; }
+.mtab tr.tot td { color: var(--ink); border-bottom-color: var(--line-2); }
+.formula { font: 400 clamp(18px, 2.2vw, 28px)/1.4 var(--serif); max-width: 40ch; }
+.formula span { color: var(--accent-text); }
+.erp-out { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 16px; margin: 22px 0 6px; }
+.erp-out b { font: 400 clamp(44px, 5vw, 72px)/1 var(--serif); letter-spacing: -.02em; }
+.erp-out span:not(.pill) { color: var(--ink-2); font-size: 14px; }
+.steps-wide { max-width: 760px; }
+.ulink { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.ai-split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; border-top: 1px solid var(--line-2); padding-top: 18px; }
+.ai-split ul { margin-top: 10px; display: grid; gap: 10px; color: var(--ink-2); font-size: 14px; }
+@media (max-width: 700px) { .ai-split { grid-template-columns: 1fr; } }

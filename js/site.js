@@ -145,7 +145,7 @@ if (window.top !== window.self) {
   var NAV = [["./", "Overview", "home"], ["research", "Research", "research"], ["deals", "Deals", "deals"], ["tools", "Tools", "tools"], ["lab", "Workbench", "lab"], ["about", "Profile", "about"]];
   var hero = D.hero || {};
   function buildChrome() {
-    var links = NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === PAGE ? ' aria-current="page"' : "") + ">" + n[1] + "</a>"; }).join("");
+    var links = NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === (PAGE === "method" ? "research" : PAGE) ? ' aria-current="page"' : "") + ">" + n[1] + "</a>"; }).join("");
     var nav = document.createElement("header");
     nav.className = "nav"; nav.id = "nav";
     nav.innerHTML =
