@@ -816,9 +816,9 @@ const siteData = {
         { label: "Synergy value kept by UNP", value: "17%" },
         { label: "NPV to UNP", value: "+$3.0bn" },
         { label: "Break-even delivery", value: "79%" },
-        { label: "Arb spread, annualised", value: "20%" }
+        { label: "Arb spread, annualised", value: "19%" }
       ],
-      asOf: "2026-12-21",
+      asOf: "2026-12-24",
       live: { ticker: "NSC" },
       fileUrl: "assets/files/deal-union-pacific-norfolk-southern.pdf",
       fileLabel: "Read the note + model (PDF) ↗",
