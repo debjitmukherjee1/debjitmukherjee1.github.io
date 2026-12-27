@@ -1,0 +1,17 @@
+{
+ "updated": "2026-12-27T13:50:57Z",
+ "trades": [
+  {
+   "id": "T001",
+   "state": "sealed",
+   "line": 5,
+   "hash": "68713826673c94473acff6fc98d2425f89dd2531360deb8c5b6ed29d073ca794",
+   "stamp": {
+    "time": "2026-12-27T14:14:37Z",
+    "txt": "data/desk/line-00005.txt",
+    "tsr": "data/desk/line-00005.txt.tsr",
+    "ots": "data/desk/line-00005.txt.ots"
+   }
+  }
+ ]
+}
