@@ -90,15 +90,15 @@ body { transition: none; }
 
 /* ---------- record ---------------------------------------------------- */
 .h-rec { position: relative; min-height: 100svh; display: grid; place-content: center; text-align: center; padding: 14vh var(--pad) 18vh; }
-.rec-big { font: 400 clamp(120px, 27vw, 500px)/0.92 var(--display); letter-spacing: -.028em; display: flex; justify-content: center; align-items: baseline; gap: .08em; overflow: hidden; padding-top: .04em; }
+.rec-big { font: 400 clamp(100px, 25vw, 460px)/0.92 var(--display); letter-spacing: -.028em; display: flex; justify-content: center; align-items: baseline; gap: .08em; overflow: hidden; padding-top: .04em; }
 .rec-big em { font: 400 .26em/1 var(--serif); color: var(--accent-text); align-self: center; }
 .rec-cap { font: 400 clamp(20px, 2.3vw, 38px)/1.2 var(--serif); max-width: 26ch; margin: 18px auto 44px; text-wrap: balance; }
-.rec-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; border-block: 1px solid var(--line-2); max-width: 1100px; margin: 0 auto 8px; }
-.rec-row div { padding: 18px 12px; border-left: 1px solid var(--line); } .rec-row div:first-child { border-left: 0; }
+.rec-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-block: 1px solid var(--line-2); max-width: 1100px; margin: 0 auto 8px; }
+.rec-row div { padding: 18px 12px; border-left: 1px solid var(--line); } .rec-row div:nth-child(3n+1) { border-left: 0; } .rec-row div:nth-child(n+4) { border-top: 1px solid var(--line); }
 .rec-row dt { font: 400 11.5px var(--mono); letter-spacing: .09em; color: var(--ink-2); }
 .rec-row dd { font: 400 clamp(28px, 3vw, 50px)/1.1 var(--display); letter-spacing: -.028em; margin-top: 6px; }
 .rec-row dd small { font: 400 .4em var(--mono); color: var(--ink-2); }
-@media (max-width: 700px) { .rec-row { grid-template-columns: 1fr 1fr; } .rec-row div:nth-child(3) { border-left: 0; } .rec-row div:nth-child(n+3) { border-top: 1px solid var(--line); } }
+@media (max-width: 700px) { .rec-row { grid-template-columns: 1fr 1fr; } .rec-row div:nth-child(n) { border-left: 1px solid var(--line); } .rec-row div:nth-child(odd) { border-left: 0; } .rec-row div:nth-child(n+3) { border-top: 1px solid var(--line); } }
 
 /* tape */
 body[data-page="home"] .tape { background: rgba(255, 255, 255, .04); -webkit-backdrop-filter: blur(20px) saturate(1.6); backdrop-filter: blur(20px) saturate(1.6); position: relative; }

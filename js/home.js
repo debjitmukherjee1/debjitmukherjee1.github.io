@@ -116,22 +116,26 @@ function fillCalls() {
   });
 }
 function renderRecord() {
-  const CALLS = DM.calls(), host = $("#h-record"); if (!host) return;
+  const CALLS = DM.logged(), host = $("#h-record"); if (!host) return;
   if (!CALLS.length) { host.closest("section").style.display = "none"; return; }
   const first = CALLS.map(c => c.call_date).sort()[0], updated = DM.led()._updated;
   const months = Math.max(1, Math.round((Date.now() - Date.parse(first + "T00:00:00Z")) / (30.44 * 864e5)));
   const companies = new Set(CALLS.map(c => c.ticker)).size;
   // call alpha as the Ledger defines it: return minus the index, signed by the call (BUY/ACCUMULATE +1, REDUCE −1); HOLDs excluded
   const dirOf = r => r === "REDUCE" ? -1 : (r === "BUY" || r === "ACCUMULATE") ? 1 : 0;
-  const dirn = CALLS.filter(c => dirOf(c.rating) && c.return_pct != null && c.benchmark_return_pct != null).map(c => (c.return_pct - c.benchmark_return_pct) * dirOf(c.rating));
-  const alpha = dirn.length ? dirn.reduce((a, b) => a + b, 0) / dirn.length : null, right = dirn.filter(x => x > 0).length;
+  const dirn = CALLS.filter(c => dirOf(c.rating) && c.return_pct != null && c.benchmark_return_pct != null).map(c => ({ a: (c.return_pct - c.benchmark_return_pct) * dirOf(c.rating), closed: c.status === "closed" }));
+  const mean = xs => xs.length ? xs.reduce((t, x) => t + x.a, 0) / xs.length : null;
+  const alpha = mean(dirn), right = dirn.filter(x => x.a > 0).length;
+  // the same average for closed and open calls: new calls start near zero and pull the overall figure down
+  const split = [["Closed", dirn.filter(x => x.closed)], ["Open", dirn.filter(x => !x.closed)]];
+  const splitTile = ([name, xs]) => { const m = mean(xs); return m == null ? "" : "<div><dt>" + name + " calls, average</dt><dd>" + (m < 0 ? "−" : "+") + Math.abs(m).toFixed(1) + "<small>pts · " + xs.length + (xs.length === 1 ? " call" : " calls") + "</small></dd></div>"; };
   const closed = CALLS.filter(c => c.status === "closed"), hits = closed.filter(c => c.hit).length;
   const big = alpha == null ? '<span class="count" data-to="' + CALLS.length + '">' + CALLS.length + "</span>"
     : (alpha < 0 ? "−" : "+") + '<span class="count" data-to="' + Math.abs(alpha).toFixed(1) + '">' + Math.abs(alpha).toFixed(1) + "</span><em>pts</em>";
   host.innerHTML = '<p class="rec-big">' + big + "</p>" +
     '<p class="rec-cap">' + (alpha == null ? "calls logged in public at the price on the day, including the ones that went wrong." : "average call alpha against the index. " + right + " of " + dirn.length + " directional calls have moved the way I said.") + "</p>" +
-    '<dl class="rec-row"><div><dt>Calls logged</dt><dd>' + CALLS.length + "</dd></div><div><dt>Closed calls that hit target</dt><dd>" + hits + " of " + closed.length + "</dd></div><div><dt>First call</dt><dd>" + esc(DM.fmtDate(first)) + "</dd></div><div><dt>Target horizon</dt><dd>12 months</dd></div></dl>" +
-    '<p class="note" style="margin-inline:auto;text-align:center;max-width:62ch">Early days: targets are 12-month and the oldest call is ' + months + " months old. HOLDs carry no direction, so they are left out of call alpha, as on the Ledger. Every call stays on the log, " + companies + " companies so far, each compared with its local index; Indian calls join once they are a year old. " +
+    '<dl class="rec-row">' + split.map(splitTile).join("") + '<div><dt>Calls logged</dt><dd>' + CALLS.length + "</dd></div><div><dt>Closed calls that hit target</dt><dd>" + hits + " of " + closed.length + "</dd></div><div><dt>First call</dt><dd>" + esc(DM.fmtDate(first)) + "</dd></div><div><dt>Target horizon</dt><dd>12 months</dd></div></dl>" +
+    '<p class="note" style="margin-inline:auto;text-align:center;max-width:62ch">Early days: targets are 12-month and the oldest call is ' + months + " months old. HOLDs carry no direction, so they are left out of call alpha, as on the Ledger. A new call starts near zero, so logging several at once lowers the overall average. Every call stays on the log, " + companies + " companies so far, each compared with its local index; Indian calls join once they are a year old. " +
     '<a href="https://debjitmukherjee.com/ledger/" target="_blank" rel="noopener" style="text-decoration:underline">Open the log</a>' + (updated ? " · prices updated " + esc(updated) : "") + ".</p>";
   const lv = $("#h-live"); if (lv) lv.textContent = CALLS.length + " calls logged in public";
 }

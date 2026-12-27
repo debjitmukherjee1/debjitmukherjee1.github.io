@@ -98,7 +98,7 @@ if (window.top !== window.self) {
   function reviewPill(m) { var rv = review(m); return rv ? '<span class="pill r-review" title="Since this ' + esc(m.rating) + ' was set the price has moved to ' + rv.cur + Number(rv.price).toLocaleString() + ', where the published fair value implies ' + pct(rv.implied) + '. A follow-up note will re-rate it.">Price moved · ' + pct(rv.implied, 0) + ' to fair value</span>' : ""; }
 
   /* ---------- live data ------------------------------------------------- */
-  var LED = null, CALLS = [];
+  var LED = null, CALLS = [], LOGGED = [];   // LOGGED: every public call, as the Ledger counts them; CALLS: those with enough prices to chart
   function getJSON(urls) {
     var u = urls.shift();
     var ctl = window.AbortController ? new AbortController() : null, timer = ctl ? setTimeout(function () { ctl.abort(); }, 5000) : 0;
@@ -107,7 +107,8 @@ if (window.top !== window.self) {
   }
   var ledgerReady = window.fetch ? getJSON(["/ledger/data/calls.json", "https://debjitmukherjee.com/ledger/data/calls.json"]).then(function (d) {
     var yearAgo = new Date(Date.now() - 365 * 864e5).toISOString().slice(0, 10);
-    CALLS = (d.calls || []).filter(function (c) { return c.series && c.series.length > 1 && !(c.market === "India" && c.call_date > yearAgo); });
+    LOGGED = (d.calls || []).filter(function (c) { return !(c.market === "India" && c.call_date > yearAgo); });
+    CALLS = LOGGED.filter(function (c) { return c.series && c.series.length > 1; });
     LED = {};
     CALLS.forEach(function (c) { var p = LED[c.ticker]; if (!p || c.call_date > p.call_date) LED[c.ticker] = c; });
     LED._updated = d.updated_at;
@@ -730,7 +731,7 @@ if (window.top !== window.self) {
     REDUCE: ["#ff5a36", "#0b0605"], record: ["#7c808a", "#050505"], calm: ["#3c3e44", "#050505"]
   };
   window.DM = { D: D, isOut: isOut, MODELS: MODELS, RATED: RATED, COVERED: COVERED, WORLDS: WORLDS, asOf: asOf, review: review, models: MODELS, HAS_GSAP: HAS_GSAP, REDUCED: REDUCED, introDone: false,
-    ledgerReady: ledgerReady, trackReady: trackReady, calls: function () { return CALLS; }, led: function () { return LED; }, lenis: function () { return lenis; },
+    ledgerReady: ledgerReady, trackReady: trackReady, calls: function () { return CALLS; }, logged: function () { return LOGGED; }, led: function () { return LED; }, lenis: function () { return lenis; },
     openResearch: openResearch, openDeal: openDeal, openGeneric: openGeneric, reveal: function (scope) { reveal(scope); }, liveLine: liveLine, pct: pct, cls: cls, esc: esc, fmtDate: fmtDate, pill: pill };
   buildChrome();
   setupNav(); setupSheet(); setupPal(); setupSpotlight(); setupAnalytics();
