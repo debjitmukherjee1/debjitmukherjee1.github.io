@@ -787,9 +787,9 @@ const siteData = {
         { label: "Synergy value kept by AVGO", value: "41%" },
         { label: "Uplift delivered vs promised", value: "3.8x" },
         { label: "After-tax return, FY2026 (est.)", value: "20%" },
-        { label: "AVGO vs chip index (price)", value: "+385 pts" }
+        { label: "AVGO vs chip index (price)", value: "+403 pts" }
       ],
-      asOf: "2026-12-21",
+      asOf: "2026-12-28",
       fileUrl: "assets/files/deal-broadcom-vmware.pdf",
       fileLabel: "Read the note + model (PDF) ↗",
       fileUrl2: "assets/files/deal-broadcom-vmware-model.xlsx",
