@@ -86,7 +86,7 @@ const siteData = {
     { label: "COVERAGE",   value: "24 COMPANIES",            direction: "up",   sectionId: "models",      page: "research.html" },
     { label: "NVDA",       value: "BUY · FV $197",           direction: "up",   sectionId: "models",      page: "research.html" },
     { label: "COST",       value: "REDUCE · FV $1,009",      direction: "down", sectionId: "models",      page: "research.html" },
-    { label: "CAT",        value: "REDUCE · FV $494",        direction: "down", sectionId: "models",      page: "research.html" },
+    { label: "CAT",        value: "REDUCE · FV $479",        direction: "down", sectionId: "models",      page: "research.html" },
     { label: "AMZN",       value: "HOLD · FV $279",          direction: "flat", sectionId: "models",      page: "research.html" },
     { label: "XOM",        value: "REDUCE · FV $151",        direction: "down", sectionId: "models",      page: "research.html" },
     { label: "ITC",        value: "VALUATION NOTE · NOV 2026",          direction: "flat", sectionId: "models",      page: "research.html" },
