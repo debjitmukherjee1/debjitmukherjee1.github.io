@@ -128,7 +128,7 @@ function renderRecord() {
   const alpha = mean(dirn), right = dirn.filter(x => x.a > 0).length;
   // the same average for closed and open calls: new calls start near zero and pull the overall figure down
   const split = [["Closed", dirn.filter(x => x.closed)], ["Open", dirn.filter(x => !x.closed)]];
-  const splitTile = ([name, xs]) => { const m = mean(xs); return m == null ? "" : "<div><dt>" + name + " calls, average</dt><dd>" + (m < 0 ? "−" : "+") + Math.abs(m).toFixed(1) + "<small>pts · " + xs.length + (xs.length === 1 ? " call" : " calls") + "</small></dd></div>"; };
+  const splitTile = ([name, xs]) => { const m = mean(xs); return m == null ? "" : "<div><dt>" + name + " directional calls, average</dt><dd>" + (m < 0 ? "−" : "+") + Math.abs(m).toFixed(1) + "<small>pts · " + xs.length + (xs.length === 1 ? " call" : " calls") + "</small></dd></div>"; };
   const closed = CALLS.filter(c => c.status === "closed"), hits = closed.filter(c => c.hit).length;
   const big = alpha == null ? '<span class="count" data-to="' + CALLS.length + '">' + CALLS.length + "</span>"
     : (alpha < 0 ? "−" : "+") + '<span class="count" data-to="' + Math.abs(alpha).toFixed(1) + '">' + Math.abs(alpha).toFixed(1) + "</span><em>pts</em>";

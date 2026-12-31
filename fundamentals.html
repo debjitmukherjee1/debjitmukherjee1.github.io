@@ -1,9 +1,23 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Global fundamentals, read through Thurro</title>
+<html lang="en"><head>
+<script src="/js/vendor/purify.min.js?v=3.5.0"></script>
+<script src="/js/security.js?v=2"></script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-J5k/24M8HhV2tyuSZO48HlhkoaazDC5rJUnqKxhDRvo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; require-trusted-types-for 'script'; trusted-types default dompurify; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coverage Board: global fundamentals, read through Thurro — Debjit Mukherjee</title>
+<meta name="description" content="Capex, free cash flow, margins, growth and return on equity for the 13 US companies Debjit Mukherjee rates, from their two latest 10-Ks via Thurro, with every figure linked to its filing.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Coverage Board: global fundamentals, read through Thurro — Debjit Mukherjee">
+<meta property="og:description" content="Capex, free cash flow, margins, growth and return on equity for the 13 US companies Debjit Mukherjee rates, from their two latest 10-Ks via Thurro.">
+<meta property="og:url" content="https://debjitmukherjee.com/fundamentals">
+<meta property="og:image" content="https://debjitmukherjee.com/assets/og/tools.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050505">
 <meta name="claude:search" content="A one-page fundamentals board for thirteen large US companies, built from their latest two annual reports through Thurro's SEC filings data. It opens on a bar chart of capital spending as a share of revenue, then a sortable table of growth, margins, EPS, free cash flow, return on equity and share count, with every raw figure linked to its 10-K. Dark editorial style with serif headlines; similar to a stock fundamentals screener or a newspaper data page.">
 <link rel="canonical" href="https://debjitmukherjee.com/fundamentals">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,300..500&family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -27,7 +41,7 @@ header.top{display:flex;align-items:center;justify-content:space-between;gap:12p
 .kf div{border-top:1px solid var(--line);padding-top:10px}.kf b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.4vw,42px);line-height:1}.kf span{font-size:14px;color:var(--mut)}
 .chart{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
 .chart h3{font-size:15px}.chart .k{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:4px 0 14px}.k i{display:inline-block;width:14px;height:8px;background:var(--bar);margin-right:6px;vertical-align:1px}.k u{display:inline-block;width:2px;height:12px;background:var(--gold);margin:0 7px 0 4px;vertical-align:-2px}
-.row{display:grid;grid-template-columns:96px minmax(0,1fr) 58px;gap:10px;align-items:center;min-height:30px}
+.row{display:grid;grid-template-columns:112px minmax(0,1fr) 58px;gap:10px;align-items:center;min-height:30px}
 .row .nm{font-size:14px}.row .nm small{color:var(--mut);font-family:var(--mono);font-size:12px;margin-left:4px}
 .tr{position:relative;height:14px}.tr i{position:absolute;left:0;top:0;bottom:0;background:var(--bar);border-radius:0 3px 3px 0}.tr i.hi{background:var(--gold)}.tr u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--gold);margin-left:-1px}
 .row .v{font-family:var(--mono);font-size:13px;text-align:right}

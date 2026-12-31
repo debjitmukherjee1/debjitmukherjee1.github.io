@@ -6,6 +6,8 @@
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, ".."), SITE = "https://debjitmukherjee.com";
 const D = new Function("window", fs.readFileSync(path.join(ROOT, "js/data.js"), "utf8") + ";return siteData;")({});
+// data.js paths are relative to the site root; the sheets live in /calls/, so anchor them at the root.
+const rootUrl = u => /^(https?:|\/|mailto:)/.test(u) ? u : "/" + u;
 const esc = s => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const V = (fs.readFileSync(path.join(ROOT, "research.html"), "utf8").match(/site\.css\?v=(\d+)/) || [, "1"])[1];
 const head = fs.readFileSync(path.join(ROOT, "research.html"), "utf8").split("<meta charset")[0];   // gtag + security, same hashes
@@ -68,8 +70,8 @@ ${head.replace(/<!DOCTYPE html>\s*<html[^>]*>\s*<head>\s*/i, "").replace(/src="j
     <div class="body">${paras}</div>
     <div class="hist" id="hist" hidden><h2>Calls on this name</h2></div>
     <div class="links no-print">
-      ${m.fileUrl ? `<a class="btn btn-solid" href="${esc(m.fileUrl)}" target="_blank" rel="noopener">${esc((m.fileLabel || "Read the full note").replace(" ↗", ""))} ↗</a>` : ""}
-      ${m.fileUrl2 ? `<a class="btn" href="${esc(m.fileUrl2)}" download>${esc(m.fileLabel2 || "Download the model")} ↓</a>` : ""}
+      ${m.fileUrl ? `<a class="btn btn-solid" href="${esc(rootUrl(m.fileUrl))}" target="_blank" rel="noopener">${esc((m.fileLabel || "Read the full note").replace(" ↗", ""))} ↗</a>` : ""}
+      ${m.fileUrl2 ? `<a class="btn" href="${esc(rootUrl(m.fileUrl2))}" download>${esc(m.fileLabel2 || "Download the model")} ↓</a>` : ""}
       <a class="btn" href="/method">How I set a fair value</a>
       <a class="btn" href="/ledger/" target="_blank" rel="noopener">Track record ↗</a>
     </div>

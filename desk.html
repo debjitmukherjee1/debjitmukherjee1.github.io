@@ -97,9 +97,9 @@
           <div>
             <p class="lede">A stamp shows a trade existed at that time and hasn't been changed. It can't show that no other record exists. So the trades are numbered in order, and none is left out.</p>
             <details class="dk-more"><summary>Check FreeTSA's signature yourself</summary>
-              <p>The button on this page compares the fingerprint and the time. To check the signature as well, download a trade's fingerprint and FreeTSA stamp, and <a class="ulink" href="data/desk/freetsa-ca.pem" download>FreeTSA's certificate</a>. Then run this with your trade's file name:</p>
+              <p>The button on this page compares the fingerprint and the time. To check the signature as well, download a trade's fingerprint and FreeTSA stamp, and <a class="ulink" href="https://freetsa.org/files/cacert.pem" target="_blank" rel="noopener">FreeTSA's certificate (cacert.pem)</a>. Then run this with your trade's file name:</p>
               <pre class="dk-cmd" tabindex="0">openssl ts -verify -data line-00005.txt \
-  -in line-00005.txt.tsr -CAfile freetsa-ca.pem</pre>
+  -in line-00005.txt.tsr -CAfile cacert.pem</pre>
             </details>
           </div>
         </div>
