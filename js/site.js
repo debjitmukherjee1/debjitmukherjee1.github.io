@@ -145,7 +145,7 @@ if (window.top !== window.self) {
   }
 
   /* ---------- shared chrome -------------------------------------------- */
-  var NAV = [["./", "Overview", "home"], ["research", "Research", "research"], ["deals", "Deals", "deals"], ["tools", "Tools", "tools"], ["lab", "Workbench", "lab"], ["about", "Profile", "about"]];
+  var NAV = [["./", "Overview", "home"], ["research", "Research", "research"], ["deals", "Deals", "deals"], ["tools", "Tools", "tools"], ["thurro", "Data stories", "thurro"], ["lab", "Workbench", "lab"], ["about", "Profile", "about"]];
   var hero = D.hero || {};
   function buildChrome() {
     var links = NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[2] === (PAGE === "method" ? "research" : PAGE === "desk" ? "tools" : PAGE) ? ' aria-current="page"' : "") + ">" + n[1] + "</a>"; }).join("");
