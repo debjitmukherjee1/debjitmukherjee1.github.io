@@ -951,6 +951,18 @@ const siteData = {
       ]
     },
     {
+      name: "Coverage Board",
+      status: "live",
+      url: "https://debjitmukherjee.com/fundamentals",
+      type: "COVERAGE FUNDAMENTALS",
+      summary: "The 13 US companies I rate, side by side from their latest two 10-Ks: growth, margins, EPS, free cash flow, capex, return on equity and share count. Data: Thurro; every figure links to its filing.",
+      features: [
+        "All 13 rated US companies in one sortable table",
+        "Capex, free cash flow and margins from each company's last two 10-Ks",
+        "Data: Thurro, with every input linked to the filing it came from"
+      ]
+    },
+    {
       name: "Tenor",
       status: "live",
       url: "https://debjitmukherjee.com/tenor/",
