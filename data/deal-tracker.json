@@ -1,19 +1,19 @@
 {
-  "updated_at": "31 Dec 2026 02:35 UTC",
+  "updated_at": "01 Jan 2027 02:42 UTC",
   "deals": {
     "union-pacific-norfolk-southern": {
       "ticker": "NSC",
-      "price": 334.79,
-      "as_of": "2026-12-29",
-      "offer": 382.29,
-      "dividends_expected": -0.21,
+      "price": 329.32,
+      "as_of": "2026-12-31",
+      "offer": 377.59,
+      "dividends_expected": -0.14,
       "expected_close": "2027-09-30",
-      "gross_spread": 0.141253,
-      "days_to_close": 275,
-      "annualised": 0.191685,
-      "break_price": 315.8115,
-      "implied_prob": 0.450174
+      "gross_spread": 0.14615,
+      "days_to_close": 273,
+      "annualised": 0.200067,
+      "break_price": 313.0756,
+      "implied_prob": 0.41714
     }
   },
-  "risk_free": 0.04303
+  "risk_free": 0.04307
 }
